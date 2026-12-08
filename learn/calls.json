@@ -3,8 +3,8 @@
   "how_to_cite": "Dragonfly Lens forward call '<id>', published <published>, https://officialdragonflysystems.com/learn/calls.json",
   "human_page": "https://tracker.officialdragonflysystems.com/decision-ledger",
   "summary": {
-    "calls": 6,
-    "open": 3,
+    "calls": 7,
+    "open": 4,
     "hits": 3,
     "misses": 0,
     "void": 0,
@@ -103,6 +103,21 @@
       "baseline_method": "status-quo: the Night Session is not operating today and the claim is that it starts on a specific night (something changes) -> 0.30. What we know that the baseline does not: the date has been announced three times by Nasdaq (17 Aug alert, 24 Sep data notice, 30 Oct alert) and the 23/5 FAQ repeats it; a pre-production phase from 1 Nov and weekend user tests on 6 Nov, 20 Nov and 4 Dec are scheduled (scheduled, not observed by us); the SEC's October notice says 'on or about December 6'. That is why we sit above the baseline; the confirming SEC filing, which must be approved or effective before trading, has not been located by us, which is why we are not higher.",
       "baseline_probability": 0.3,
       "baseline_set_on": "2026-11-09"
+    },
+    {
+      "id": "irs-unclaimed-refunds-ty2023",
+      "published": "2026-12-08",
+      "claim": "The IRS's published estimate of unclaimed refunds for tax year 2023 (people who did not file) will be between $1.0 billion and $1.5 billion inclusive.",
+      "probability": 0.75,
+      "resolve_on": "2027-06-30",
+      "resolution_source": "The IRS news release announcing the tax-year-2023 unclaimed-refund total (normally published in March or April before the 15 April 2027 deadline), on irs.gov/newsroom. Rule: YES if the stated total is from $1.0 billion to $1.5 billion inclusive; wording such as 'more than $1 billion' or 'almost $1.5 billion' counts as inside; 'more than $1.5 billion' or under $1.0 billion is NO. If no IRS figure is published by 30 June 2027, the call is marked unresolved, not NO.",
+      "piece_url": "https://officialdragonflysystems.com/learn/money-you-may-be-owed.html",
+      "status": "open",
+      "resolution_note": "",
+      "resolved_on": null,
+      "baseline_method": "base rate: the IRS figures we could verify for tax years 2019 (almost $1.5bn), 2021 (more than $1bn) and 2022 ($1.2bn) all fall inside the range; Laplace (3+1)/(3+2) -> 0.80",
+      "baseline_probability": 0.8,
+      "baseline_set_on": "2026-12-08 (at publication, before resolution)"
     }
   ]
 }
