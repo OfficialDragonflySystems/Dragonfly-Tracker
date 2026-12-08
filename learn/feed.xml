@@ -5,8 +5,15 @@
 <link>https://officialdragonflysystems.com/learn/</link>
 <description>Plain-English, source-led research on the physical AI build-out. Independent; every figure dated and sourced; corrections logged, never deleted.</description>
 <language>en</language>
-<lastBuildDate>Fri, 13 Nov 2026 12:00:00 +0000</lastBuildDate>
+<lastBuildDate>Tue, 08 Dec 2026 12:00:00 +0000</lastBuildDate>
 <atom:link href="https://officialdragonflysystems.com/learn/feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Money You May Be Owed: A Checklist for Canada and the US</title>
+<link>https://officialdragonflysystems.com/learn/money-you-may-be-owed.html</link>
+<guid isPermaLink="true">https://officialdragonflysystems.com/learn/money-you-may-be-owed.html</guid>
+<pubDate>Tue, 08 Dec 2026 12:00:00 +0000</pubDate>
+<description>Twelve places where money sits unclaimed in Canada and the US, who it belongs to, and how to check each one for free.</description>
+</item>
 <item>
 <title>Is Your Backtest Lying To You?</title>
 <link>https://officialdragonflysystems.com/learn/backtest-audit.html</link>
@@ -279,13 +286,6 @@
 <guid isPermaLink="true">https://officialdragonflysystems.com/learn/miner-to-ai.html</guid>
 <pubDate>Fri, 19 Jun 2026 12:00:00 +0000</pubDate>
 <description>A bitcoin miner just signed a $220M deal to run AI for Bell Canada and Cohere.</description>
-</item>
-<item>
-<title>AI Is Reopening Dead Nuclear Plants</title>
-<link>https://officialdragonflysystems.com/learn/nuclear-restart.html</link>
-<guid isPermaLink="true">https://officialdragonflysystems.com/learn/nuclear-restart.html</guid>
-<pubDate>Fri, 19 Jun 2026 12:00:00 +0000</pubDate>
-<description>A nuclear reactor that shut down in 2019 is being brought back to life — specifically to power AI data centers.</description>
 </item>
 </channel>
 </rss>
