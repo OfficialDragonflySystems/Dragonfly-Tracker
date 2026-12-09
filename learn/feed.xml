@@ -5,8 +5,15 @@
 <link>https://officialdragonflysystems.com/learn/</link>
 <description>Plain-English, source-led research on the physical AI build-out. Independent; every figure dated and sourced; corrections logged, never deleted.</description>
 <language>en</language>
-<lastBuildDate>Tue, 08 Dec 2026 12:00:00 +0000</lastBuildDate>
+<lastBuildDate>Wed, 09 Dec 2026 12:00:00 +0000</lastBuildDate>
 <atom:link href="https://officialdragonflysystems.com/learn/feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Rent or Own? 50 Years of Real Numbers</title>
+<link>https://officialdragonflysystems.com/learn/rent-or-own.html</link>
+<guid isPermaLink="true">https://officialdragonflysystems.com/learn/rent-or-own.html</guid>
+<pubDate>Wed, 09 Dec 2026 12:00:00 +0000</pubDate>
+<description>We replayed every year since 1975 in Canada and the US. A renter who invested the difference in a broad fund usually beat the owner; one who spent it never did.</description>
+</item>
 <item>
 <title>Money You May Be Owed: A Checklist for Canada and the US</title>
 <link>https://officialdragonflysystems.com/learn/money-you-may-be-owed.html</link>
@@ -279,13 +286,6 @@
 <guid isPermaLink="true">https://officialdragonflysystems.com/learn/light-bottleneck.html</guid>
 <pubDate>Fri, 19 Jun 2026 12:00:00 +0000</pubDate>
 <description>For 50 years, AI's limit was 'more transistors.' That era is ending. The real wall now is moving data between chips — and the energy it burns. The fix is light.</description>
-</item>
-<item>
-<title>The Miners Quietly Becoming AI Landlords</title>
-<link>https://officialdragonflysystems.com/learn/miner-to-ai.html</link>
-<guid isPermaLink="true">https://officialdragonflysystems.com/learn/miner-to-ai.html</guid>
-<pubDate>Fri, 19 Jun 2026 12:00:00 +0000</pubDate>
-<description>A bitcoin miner just signed a $220M deal to run AI for Bell Canada and Cohere.</description>
 </item>
 </channel>
 </rss>
