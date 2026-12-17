@@ -28,7 +28,7 @@
     wrap.setAttribute('role', 'group'); wrap.setAttribute('aria-label', 'Share this');
     var label = document.createElement('div');
     label.style.cssText = 'font:700 12px system-ui,Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#6b7280;margin-bottom:2px';
-    label.textContent = cite ? 'Share or cite this finding' : 'Share this';
+    label.textContent = cite ? 'Share or cite this finding' : 'Share this piece';
     wrap.appendChild(label);
     var live = document.createElement('span');
     live.setAttribute('aria-live', 'polite'); live.style.cssText = 'font:13px system-ui,Arial,sans-serif;color:#166534;margin-left:4px';
@@ -64,12 +64,18 @@
   try {
     var path = location.pathname;
     if (/^\/learn\/[^\/]+\.html$/.test(path) && !/\/index\.html$/.test(path) && !document.querySelector('[data-df-share]')) {
-      var slot = document.createElement('div'); slot.setAttribute('data-df-share', '');
-      slot.setAttribute('data-path', path); slot.style.cssText = 'max-width:760px;margin:24px auto;padding:0 18px';
+      function mk(style) { var d = document.createElement('div'); d.setAttribute('data-df-share', ''); d.setAttribute('data-path', path); d.style.cssText = style; return d; }
+      var h1 = document.querySelector('h1');
+      if (h1) {
+        var after = h1, nx = h1.nextElementSibling;
+        if (nx && /byline|meta|dek|sub/.test(nx.className || '')) after = nx;
+        after.parentNode.insertBefore(mk('margin:10px 0 14px'), after.nextSibling);
+      }
       var foot = document.querySelector('footer');
       var prev = foot && foot.previousElementSibling;
-      if (prev && prev.tagName === 'DIV') { slot.style.cssText = 'margin:22px 0 8px'; prev.appendChild(slot); }
-      else if (foot) foot.parentNode.insertBefore(slot, foot); else document.body.appendChild(slot);
+      if (prev && prev.tagName === 'DIV') prev.appendChild(mk('margin:22px 0 8px'));
+      else if (foot) foot.parentNode.insertBefore(mk('max-width:760px;margin:24px auto;padding:0 18px'), foot);
+      else document.body.appendChild(mk('margin:22px 0'));
     }
   } catch (e) {}
   var slots = document.querySelectorAll('[data-df-share]');
