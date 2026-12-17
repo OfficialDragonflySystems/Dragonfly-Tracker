@@ -23,7 +23,7 @@
 
   var ACCENT = '#4ade80', DARK = '#0d1f0f', PANEL = '#13261a', BORDER = '#1e3a22', INK = '#dff0df', MUTED = '#9ab8a0';
   var PROMISE = 'Free. No spam, never sold, one-click unsubscribe. You get each new deep dive the day it ' +
-                'posts (about twice a week) plus the free weekly signal note.';
+                'posts, plus the free weekly signal note.';
 
   var slug = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '') || 'index';
   if (SKIP.indexOf(slug) !== -1) return;
@@ -92,9 +92,19 @@
     return box;
   }
 
+  // first-touch traffic source (?src=linkedin etc.), remembered so a later signup can be credited to it
+  function dfSrc() {
+    try {
+      var m = /[?&](?:src|utm_source)=([A-Za-z0-9_.-]{1,40})/.exec(location.search);
+      if (m && !localStorage.getItem('df_src')) localStorage.setItem('df_src', m[1].toLowerCase());
+      return localStorage.getItem('df_src') || '';
+    } catch (e) { return m ? m[1].toLowerCase() : ''; }
+  }
+  dfSrc();  // capture on page load, so a later page's signup still credits the arrival source
+
   function submit(email, trigger) {
     return fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: email, trigger: trigger, page: slug, referrer: document.referrer || '' }) })
+      body: JSON.stringify({ email: email, trigger: trigger, page: slug, referrer: document.referrer || '', src: dfSrc() }) })
       .then(function (r) { return r.json(); });
   }
 
