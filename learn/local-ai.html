@@ -152,6 +152,8 @@
     <div style="margin-top:20px;font-size:13px;color:var(--muted);">More: <a href="/learn/ai-per-watt.html">Intelligence per watt</a> &middot; <a href="/learn/picks-and-shovels.html">The picks behind the picks</a> &middot; <a href="/learn/">All explainers</a></div>
   </div>
 
+  <div class="box" id="falsifier" style="border-color:#5eead4;"><b style="color:#5eead4;font-size:12px;letter-spacing:.1em;text-transform:uppercase;">What would prove us wrong</b><ul style="margin:10px 0 8px 20px;"><li>Independent tests show the compressed 3-bit model loses enough quality, or runs slowly enough (about 11 tokens a second), that it cannot do the jobs we assign to local. The page lists both as asterisks.</li><li>The jobs we give to local (private work, high-volume predictable work, offline use) stay with the cloud because frontier models keep pulling away.</li><li>Memory is not the constraint that decides local AI. The page calls it a memory story first.</li></ul><p class="meta" style="font-size:13px;color:#93a3b8;">Restated from this page&rsquo;s own text as things you can check, not new claims. Added 25 Dec 2026; see the <a href="corrections.html#2026-12-25-promise-overclaim">corrections log</a>.</p></div>
+
   <h2>Quick answers</h2>
   <div class="box">
     <p style="margin-top:0;"><b>Can you really run a 235B AI model locally?</b> Yes &mdash; on the right hardware (128GB unified memory) and with caveats: it's a mixture-of-experts (only ~22B active at a time), heavily compressed, and runs at ~11 tokens/sec. Impressive and usable, but not the full-precision cloud experience.</p>
