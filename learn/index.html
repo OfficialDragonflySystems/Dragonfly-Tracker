@@ -89,12 +89,69 @@
 
   <div class="secnav">
     <a href="start-here.html" class="go">&#9655; Start here</a>
+    <a href="#paths">Where to start</a>
     <a href="#topics">By topic</a>
     <a href="#concepts">Concepts</a>
     <a href="#tools">Interactive tools</a>
     <a href="#deep-dives">Deep dives</a>
     <a href="#trackers">Live trackers</a>
   </div>
+
+  <style>
+    .finder{margin:26px 0 8px;}
+    .finder input{width:100%;padding:13px 16px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:inherit;font-size:16px;}
+    .finder .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px;}
+    .finder .chips button{background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:6px 13px;font-size:13px;cursor:pointer;}
+    .finder .chips button:hover{border-color:var(--lime);color:#fff;}
+    .finder .count{font-size:13px;color:var(--muted);margin-top:6px;min-height:18px;}
+    .paths{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:18px 0 6px;}
+    .paths div{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 18px;}
+    .paths b{display:block;margin-bottom:6px;}
+    .paths a{display:block;font-size:14px;padding:3px 0;}
+    .card.hide{display:none;}
+  </style>
+  <div class="section-h" id="paths">Where to start</div>
+  <p style="color:var(--muted);">Everything here is free to read. Pick the line that sounds like you.</p>
+  <div class="paths">
+    <div><b>I am new to investing</b>
+      <a href="start-here.html">What Dragonfly Lens is, and how it helps you</a>
+      <a href="start-early.html">Start Early: Why Time Beats Money</a>
+      <a href="dividends-101.html">Dividends 101</a>
+      <a href="reading-a-company.html">How to Read a Company</a></div>
+    <div><b>I am worried about my money</b>
+      <a href="money-you-may-be-owed.html">Money You May Be Owed</a>
+      <a href="inflation.html">Real inflation vs the official 3%</a>
+      <a href="dividend-traps.html">Reading a dividend without getting trapped</a>
+      <a href="money-map.html">Money Map (free tool, asks for your email)</a></div>
+    <div><b>I am curious how AI data centres work</b>
+      <a href="topic-power-and-grid.html">Power and the grid</a>
+      <a href="topic-memory-and-chips.html">Memory and chips</a>
+      <a href="topic-cooling-and-water.html">Cooling and water</a>
+      <a href="ai-per-watt.html">The one number that picks the AI winners</a></div>
+    <div><b>I want to check whether you can be trusted</b>
+      <a href="how-we-prove-it.html">How We Prove Our Edge</a>
+      <a href="corrections.html">Corrections and changed-our-mind log</a>
+      <a href="backtest-audit.html">Is Your Backtest Lying To You?</a>
+      <a href="topic-how-we-check-a-claim.html">How we check a claim</a></div>
+  </div>
+  <div class="finder" id="finder">
+    <input id="q" type="search" placeholder="Search by what you are curious about: water, rent, chips, dividends, crypto..." aria-label="Search the explainers" autocomplete="off">
+    <div class="chips"><button type="button">power</button><button type="button">chips</button><button type="button">water</button><button type="button">money</button><button type="button">dividends</button><button type="button">crypto</button><button type="button">honesty</button></div>
+    <div class="count" id="qcount" aria-live="polite"></div>
+  </div>
+  <script>
+  (function(){
+    var q=document.getElementById('q'),out=document.getElementById('qcount');
+    var cards=[].slice.call(document.querySelectorAll('a.card, div.card'));
+    function run(){
+      var t=q.value.trim().toLowerCase(),n=0;
+      cards.forEach(function(c){var m=!t||c.textContent.toLowerCase().indexOf(t)>-1;c.classList.toggle('hide',!m);if(m)n++;});
+      out.textContent=t?(n+' of '+cards.length+' match "'+q.value.trim()+'"'):'';
+    }
+    q.addEventListener('input',run);
+    [].forEach.call(document.querySelectorAll('#finder .chips button'),function(b){b.addEventListener('click',function(){q.value=b.textContent;run();q.focus();});});
+  })();
+  </script>
 
   <div class="section-h" id="topics">Start by topic</div>
   <div class="grid">
@@ -112,6 +169,13 @@
       <span class="tag tag-concept">Deep dive</span>
       <h2>Rent or Own? 50 Years of Real Numbers</h2>
       <p>We replayed every year since 1975 in Canada and the US. A renter who invested the difference in a broad fund usually beat the owner; one who spent it never did.</p>
+      <span class="arrow">Read the deep dive &rarr;</span>
+    </a>
+
+    <a href="world-pays-fuel.html" class="card" style="border-color:#2d5a35;">
+      <span class="tag tag-concept">Deep dive</span>
+      <h2>Three Cents a Litre? What Iran&rsquo;s Fuel Really Costs, and What the World Pays</h2>
+      <p>A viral video says Iranians pay 3 to 6 US cents for a litre of petrol. That is true only for the top of three price tiers. We explain Iran's three taps, then compare pump prices in 28 countries and the EU before the war and in September 2026, show why a litre costs under a cent in one country and over $2 in another, and measure fuel in minutes of work. Every figure dated and sourced.</p>
       <span class="arrow">Read the deep dive &rarr;</span>
     </a>
 
@@ -337,28 +401,28 @@
   <div class="grid">
 
     <a href="money-map.html" class="card" style="border-color:#2d5a5a;">
-      <span class="tag tag-tool">Interactive &middot; New</span>
+      <span class="tag tag-tool">Interactive &middot; Free with your email &middot; New</span>
       <h2>Money Map: your whole financial picture</h2>
       <p>Paychecks in, expenses out, every account (chequing, savings, TFSA, investments, dividends) in one view. See your monthly surplus and exactly where your net worth is headed &mdash; nothing saved, all in your browser.</p>
       <span class="arrow">Map your money &rarr;</span>
     </a>
 
     <a href="dividend-planner.html" class="card" style="border-color:#3d5a2d;">
-      <span class="tag tag-tool">Interactive &middot; New</span>
+      <span class="tag tag-tool">Interactive &middot; Free with your email &middot; New</span>
       <h2>Dividend Income Planner</h2>
       <p>Set a goal like $2,000/month, add weekly or monthly deposits, and watch your real income trajectory &mdash; reinvested or not &mdash; across steady, balanced, and high-yield styles. See where you're headed.</p>
       <span class="arrow">Plan your income &rarr;</span>
     </a>
 
     <a href="../cost_calculator.html" class="card">
-      <span class="tag tag-tool">Interactive</span>
+      <span class="tag tag-tool">Interactive &middot; Free, no email</span>
       <h2>What a subscription costs you</h2>
       <p>Move the sliders. See what any recurring subscription (Netflix, Spotify, Dragonfly, anything) costs in opportunity-compounded dollars over 10/20/30 years. The math most pricing pages don't show.</p>
       <span class="arrow">Open tool &rarr;</span>
     </a>
 
     <a href="../compounding_visualizer.html" class="card">
-      <span class="tag tag-tool">Interactive</span>
+      <span class="tag tag-tool">Interactive &middot; Free, no email</span>
       <h2>Compounding, visualized</h2>
       <p>Watch the curve. Notice how the last decade of growth dwarfs the first four. The most important math in personal finance, finally shown instead of just described.</p>
       <span class="arrow">Open tool &rarr;</span>
