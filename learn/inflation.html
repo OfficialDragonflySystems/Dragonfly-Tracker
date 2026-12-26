@@ -73,6 +73,8 @@
 
   footer{text-align:center;padding:32px 24px;color:var(--muted);font-size:12px;border-top:1px solid var(--border);margin-top:60px;}
   footer a{color:var(--lime);}
+  .def{border-bottom:1px dashed var(--accent);cursor:help;color:#cfeee7;}
+  #dtip{position:fixed;z-index:99999;max-width:300px;background:#0a1a16;color:#d7f5ee;border:1px solid rgba(94,234,212,.4);border-radius:9px;padding:10px 13px;font-size:12.5px;line-height:1.55;box-shadow:0 8px 26px rgba(0,0,0,.6);pointer-events:none;opacity:0;transition:opacity .14s;display:none;text-align:left;}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TED3ERB140"></script>
@@ -122,7 +124,7 @@
       <div class="source-row">
         <div class="src-tag">Chapwood Index</div>
         <div class="src-name">The "what's actually in your cart" index</div>
-        <div class="src-desc">Created by wealth manager <strong>Ed Butowsky</strong>, who started in 2008 by collecting over 4,000 items people around the country actually buy, then narrowed to the <strong>500 most frequently purchased</strong> &mdash; and has tracked their raw prices, quarter by quarter, across the 50 largest US metros ever since: groceries, gas, insurance, utilities, restaurant meals, household goods. Crucially: <strong>no substitution and no hedonic adjustments.</strong> If beef goes up, the index goes up &mdash; it doesn't assume you switch to chicken. Historically reports inflation <strong>~10% per year</strong> (7-13% by city) over stretches where BLS CPI printed 1.5-3% &mdash; implying a CPI-indexed pension or salary quietly loses purchasing power every year the gap persists. Methodology and the 500-item list are public on chapwoodindex.com. <em>Honest caveat the other direction:</em> Chapwood publishes no auditable raw-price archive, its basket skews toward urban discretionary spending (which inflates faster than a full household budget), and refusing ALL quality adjustment overstates constant-standard-of-living inflation just as aggressive hedonics understate it. Read it as the honest ceiling, not the true rate.</div>
+        <div class="src-desc">Created by wealth manager <strong>Ed Butowsky</strong>, who started in 2008 by collecting over 4,000 items people around the country actually buy, then narrowed to the <strong>500 most frequently purchased</strong> &mdash; and has tracked their raw prices, quarter by quarter, across the 50 largest US metros ever since: groceries, gas, insurance, utilities, restaurant meals, household goods. Crucially: <strong>no substitution and no <span class="def" data-d="A statistical adjustment that tries to separate a price change from a quality change. If a product gets better at the same price, the adjustment counts part of that as a price fall.">hedonic</span> adjustments.</strong> If beef goes up, the index goes up &mdash; it doesn't assume you switch to chicken. Historically reports inflation <strong>~10% per year</strong> (7-13% by city) over stretches where BLS CPI printed 1.5-3% &mdash; implying a CPI-indexed pension or salary quietly loses purchasing power every year the gap persists. Methodology and the 500-item list are public on chapwoodindex.com. <em>Honest caveat the other direction:</em> Chapwood publishes no auditable raw-price archive, its basket skews toward urban discretionary spending (which inflates faster than a full household budget), and refusing ALL quality adjustment overstates constant-standard-of-living inflation just as aggressive hedonics understate it. Read it as the honest ceiling, not the true rate.</div>
       </div>
       <div class="source-row">
         <div class="src-tag">ShadowStats</div>
@@ -194,5 +196,17 @@
 <script src="share.js"></script>
 <script src="capture.js"></script>
 <script src="/learn/share-box.js" defer></script>
+<script>
+(function(){
+  var tip=document.getElementById('dtip')||(function(){var d=document.createElement('div');d.id='dtip';document.body.appendChild(d);return d;})();
+  function show(el){var t=el.getAttribute('data-d');if(!t)return;tip.textContent=t;tip.style.display='block';var r=el.getBoundingClientRect();var w=tip.offsetWidth,h=tip.offsetHeight;var left=Math.max(8,Math.min(r.left+r.width/2-w/2,window.innerWidth-w-8));var top=r.top-h-9;if(top<8)top=r.bottom+9;tip.style.left=left+'px';tip.style.top=top+'px';tip.style.opacity='1';}
+  function hide(){tip.style.opacity='0';tip.style.display='none';}
+  function tgt(e){return (e.target&&e.target.closest)?e.target.closest('.def'):null;}
+  document.addEventListener('mouseover',function(e){var t=tgt(e);if(t)show(t);});
+  document.addEventListener('mouseout',function(e){if(tgt(e))hide();});
+  document.addEventListener('click',function(e){var t=tgt(e);if(t){e.preventDefault();show(t);}else hide();});
+  document.addEventListener('scroll',hide,true);
+})();
+</script>
 </body>
 </html>

@@ -47,6 +47,8 @@
   .also a{display:inline-block;margin:4px 14px 4px 0;}
   .disc{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);margin-top:46px;padding-top:18px;}
   footer{text-align:center;padding:26px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);}
+  .def{border-bottom:1px dashed var(--accent);cursor:help;color:#cfeee7;}
+  #dtip{position:fixed;z-index:99999;max-width:300px;background:#0a1a16;color:#d7f5ee;border:1px solid rgba(94,234,212,.4);border-radius:9px;padding:10px 13px;font-size:12.5px;line-height:1.55;box-shadow:0 8px 26px rgba(0,0,0,.6);pointer-events:none;opacity:0;transition:opacity .14s;display:none;text-align:left;}
 </style>
 </head>
 <body>
@@ -70,7 +72,7 @@
   <h2>Plain-English glossary</h2>
   <dl class="g">
     <dt>Memory wall</dt><dd>The point where a processor can calculate faster than memory can deliver data to it.</dd>
-    <dt>HBM (high-bandwidth memory)</dt><dd>Stacked memory chips placed right next to an AI processor to feed it data quickly.</dd>
+    <dt><span class="def" data-d="High-bandwidth memory: stacked memory chips packed right next to an AI processor so it can be fed data much faster than with ordinary memory.">HBM</span> (high-bandwidth memory)</dt><dd>Stacked memory chips placed right next to an AI processor to feed it data quickly.</dd>
     <dt>GPU / CPU</dt><dd>A GPU does very many simple calculations at once; a CPU handles general logic and coordination. AI agents use both.</dd>
     <dt>Custom silicon</dt><dd>A chip a company designs for its own workload instead of buying a general-purpose one.</dd>
     <dt>Training / inference</dt><dd>Training builds a model; inference is using it to answer a request.</dd>
@@ -96,5 +98,17 @@
 </footer>
 <script src="signup-box.js" defer></script>
 <script src="/learn/share-box.js" defer></script>
+<script>
+(function(){
+  var tip=document.getElementById('dtip')||(function(){var d=document.createElement('div');d.id='dtip';document.body.appendChild(d);return d;})();
+  function show(el){var t=el.getAttribute('data-d');if(!t)return;tip.textContent=t;tip.style.display='block';var r=el.getBoundingClientRect();var w=tip.offsetWidth,h=tip.offsetHeight;var left=Math.max(8,Math.min(r.left+r.width/2-w/2,window.innerWidth-w-8));var top=r.top-h-9;if(top<8)top=r.bottom+9;tip.style.left=left+'px';tip.style.top=top+'px';tip.style.opacity='1';}
+  function hide(){tip.style.opacity='0';tip.style.display='none';}
+  function tgt(e){return (e.target&&e.target.closest)?e.target.closest('.def'):null;}
+  document.addEventListener('mouseover',function(e){var t=tgt(e);if(t)show(t);});
+  document.addEventListener('mouseout',function(e){if(tgt(e))hide();});
+  document.addEventListener('click',function(e){var t=tgt(e);if(t){e.preventDefault();show(t);}else hide();});
+  document.addEventListener('scroll',hide,true);
+})();
+</script>
 </body>
 </html>

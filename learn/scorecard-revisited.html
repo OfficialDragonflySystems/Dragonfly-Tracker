@@ -53,6 +53,8 @@
   .v-better{color:var(--good);font-weight:800;} .v-worse{color:var(--bad);font-weight:800;} .v-same{color:var(--gold);font-weight:800;}
   .disc{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);margin-top:46px;padding-top:18px;}
   footer{text-align:center;padding:26px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);}
+  .def{border-bottom:1px dashed var(--accent);cursor:help;color:#cfeee7;}
+  #dtip{position:fixed;z-index:99999;max-width:300px;background:#0a1a16;color:#d7f5ee;border:1px solid rgba(94,234,212,.4);border-radius:9px;padding:10px 13px;font-size:12.5px;line-height:1.55;box-shadow:0 8px 26px rgba(0,0,0,.6);pointer-events:none;opacity:0;transition:opacity .14s;display:none;text-align:left;}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TED3ERB140"></script>
 <script>
@@ -101,7 +103,7 @@
 
   <div class="tw"><table>
     <tr><th>Facility</th><th>Size</th><th>Closed</th><th>Rating</th></tr>
-    <tr><td>DDTL 4.0</td><td>$8.5bn</td><td>Mar 2026</td><td><b>A3 / A (low)</b> &mdash; investment grade; floating tranche SOFR + 225bp; backed by Meta contracts</td></tr>
+    <tr><td>DDTL 4.0</td><td>$8.5bn</td><td>Mar 2026</td><td><b>A3 / A (low)</b> &mdash; investment grade; floating tranche <span class="def" data-d="SOFR is the Secured Overnight Financing Rate, the benchmark short-term interest rate in US dollars. &#x27;SOFR + 3.00%&#x27; means the borrower pays that benchmark plus three percentage points a year. A smaller add-on generally means lenders see less risk.">SOFR</span> + 225bp; backed by Meta contracts</td></tr>
     <tr><td>DDTL 5.0 (publicly syndicated)</td><td>$3.1bn</td><td>May 2026</td><td class="v-worse">Ba2 / BB+ &mdash; below investment grade; priced at SOFR + 450bp</td></tr>
     <tr><td>DDTL 5.5</td><td>$2.6bn</td><td>Aug 2026</td><td class="v-worse">Ba2 / BB+, priced at SOFR + 550bp</td></tr>
   </table></div>
@@ -207,5 +209,17 @@
 <script src="share.js"></script>
 <script src="capture.js"></script>
 <script src="/learn/share-box.js" defer></script>
+<script>
+(function(){
+  var tip=document.getElementById('dtip')||(function(){var d=document.createElement('div');d.id='dtip';document.body.appendChild(d);return d;})();
+  function show(el){var t=el.getAttribute('data-d');if(!t)return;tip.textContent=t;tip.style.display='block';var r=el.getBoundingClientRect();var w=tip.offsetWidth,h=tip.offsetHeight;var left=Math.max(8,Math.min(r.left+r.width/2-w/2,window.innerWidth-w-8));var top=r.top-h-9;if(top<8)top=r.bottom+9;tip.style.left=left+'px';tip.style.top=top+'px';tip.style.opacity='1';}
+  function hide(){tip.style.opacity='0';tip.style.display='none';}
+  function tgt(e){return (e.target&&e.target.closest)?e.target.closest('.def'):null;}
+  document.addEventListener('mouseover',function(e){var t=tgt(e);if(t)show(t);});
+  document.addEventListener('mouseout',function(e){if(tgt(e))hide();});
+  document.addEventListener('click',function(e){var t=tgt(e);if(t){e.preventDefault();show(t);}else hide();});
+  document.addEventListener('scroll',hide,true);
+})();
+</script>
 </body>
 </html>

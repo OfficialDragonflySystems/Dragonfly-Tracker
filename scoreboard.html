@@ -139,6 +139,8 @@ body.dark .nonew { color: #8b949e !important; }
 body.dark .srclist { color: #b1bac4 !important; }
 body.dark .srclist .num { color: #e6edf3 !important; }
 body.dark .disc { color: #8b949e !important; border-color: #1e3a24 !important; }
+  .def{border-bottom:1px dashed var(--accent);cursor:help;color:#cfeee7;}
+  #dtip{position:fixed;z-index:99999;max-width:300px;background:#0a1a16;color:#d7f5ee;border:1px solid rgba(94,234,212,.4);border-radius:9px;padding:10px 13px;font-size:12.5px;line-height:1.55;box-shadow:0 8px 26px rgba(0,0,0,.6);pointer-events:none;opacity:0;transition:opacity .14s;display:none;text-align:left;}
 </style>
 </head>
 <body>
@@ -179,7 +181,7 @@ function toggleTheme() {
 <div class="hero">
   <div class="hero-eyebrow">Updated weekly &middot; issue 7, as of 17 December 2026</div>
   <p style="margin:14px auto 0;max-width:760px;text-align:center;font-size:17px;line-height:1.55;color:#e9eef6;">
-  <b>17 December:</b> CoreWeave closed a new <b>$4.347bn</b> loan priced at <b>SOFR&nbsp;+&nbsp;3.00%</b>, tighter than its last two facilities (+4.50 and +5.50 points), which were rated below investment grade; this one is rated <b>investment grade</b> (A-, Baa1, A (low)) and secured on one customer contract. <i>Correction, 17 December: our first version said no rating was given; the company&rsquo;s press release attached to the 8-K states these ratings.</i> GPU rents read <b>$3.52/hr</b> on a smaller set of providers, still up about <b>24% over 12 months</b>. Everything else: no new print.</p>
+  <b>17 December:</b> CoreWeave closed a new <b>$4.347bn</b> loan priced at <b><span class="def" data-d="SOFR is the Secured Overnight Financing Rate, the benchmark short-term interest rate in US dollars. &#x27;SOFR + 3.00%&#x27; means the borrower pays that benchmark plus three percentage points a year. A smaller add-on generally means lenders see less risk.">SOFR</span>&nbsp;+&nbsp;3.00%</b>, tighter than its last two facilities (+4.50 and +5.50 points), which were rated below investment grade; this one is rated <b>investment grade</b> (A-, Baa1, A (low)) and secured on one customer contract. <i>Correction, 17 December: our first version said no rating was given; the company&rsquo;s press release attached to the 8-K states these ratings.</i> GPU rents read <b>$3.52/hr</b> on a smaller set of providers, still up about <b>24% over 12 months</b>. Everything else: no new print.</p>
   <h1>The AI build-out scoreboard</h1>
   <p class="sub">Five checkable tests of whether the AI build-out is real demand or malinvestment, plus the five physical tells that would show a slowdown before any share price does. Every figure is dated and sourced, and we update it every week &mdash; including the weeks when nothing moves.</p>
 </div>
@@ -312,6 +314,16 @@ function toggleTheme() {
     </tr>
   </table></div>
   <p class="scroll-hint" style="margin:-8px 0 0;"><b>Last week:</b> from this issue onward that column carries <b>issue&nbsp;#1&rsquo;s actual figures</b>, published 18&nbsp;September &mdash; not a repeat of this week&rsquo;s. Where it says <span class="nonew">no new print</span>, the underlying document has not been refiled and the figure is genuinely unchanged; where it says <span class="dir-same">same</span>, a newer source exists and reads the same. Those are different facts and the column shows both, which is what makes &ldquo;updated weekly&rdquo; something you can check rather than a caption you have to take our word for.</p>
+
+  <div class="card" id="who-gains">
+    <h3>Who gains and who bears the cost, test by test</h3>
+    <p>The tests measure conditions, not winners. For each one, here is who is exposed on either side. This is our reading of how each condition works, not a forecast and not advice, and it adds no new numbers.</p>
+    <p><b>1. Savings or credit?</b> If more of the build-out runs on borrowed money, lenders and bondholders carry the risk, and so do shareholders if the debt cannot be refinanced. A company spending its own cash can stop without hurting anyone else.</p>
+    <p><b>2. Capacity ahead of demand?</b> When the price to rent a GPU rises, owners and landlords gain and renters (AI start-ups, researchers) pay more. When it falls, renters gain, and owners and lenders on GPU-backed loans lose.</p>
+    <p><b>3. Circular financing?</b> If a seller funds its own buyer, part of the seller&rsquo;s sales rests on its own lending. Its shareholders are exposed if the lending stops, and the buyer loses a supplier that was also its financier.</p>
+    <p><b>4. Is the narrative doing the work?</b> Not scored. When the story moves prices more than the numbers do, early holders and promoters gain and late buyers bear the cost when attention fades.</p>
+    <p><b>5. Do obsolete chips still clear near book?</b> If second-hand prices hold up, reported profits are more credible. If not, the cost arrives later as bigger depreciation, which hits owners&rsquo; earnings and any lender whose loan is secured on those chips.</p>
+  </div>
 
   <div class="card">
     <h3>Test 5 fired against our own expectation, and we are showing our working</h3>
@@ -557,5 +569,17 @@ function toggleTheme() {
 </footer>
 
 <script src="/learn/share-box.js" defer></script>
+<script>
+(function(){
+  var tip=document.getElementById('dtip')||(function(){var d=document.createElement('div');d.id='dtip';document.body.appendChild(d);return d;})();
+  function show(el){var t=el.getAttribute('data-d');if(!t)return;tip.textContent=t;tip.style.display='block';var r=el.getBoundingClientRect();var w=tip.offsetWidth,h=tip.offsetHeight;var left=Math.max(8,Math.min(r.left+r.width/2-w/2,window.innerWidth-w-8));var top=r.top-h-9;if(top<8)top=r.bottom+9;tip.style.left=left+'px';tip.style.top=top+'px';tip.style.opacity='1';}
+  function hide(){tip.style.opacity='0';tip.style.display='none';}
+  function tgt(e){return (e.target&&e.target.closest)?e.target.closest('.def'):null;}
+  document.addEventListener('mouseover',function(e){var t=tgt(e);if(t)show(t);});
+  document.addEventListener('mouseout',function(e){if(tgt(e))hide();});
+  document.addEventListener('click',function(e){var t=tgt(e);if(t){e.preventDefault();show(t);}else hide();});
+  document.addEventListener('scroll',hide,true);
+})();
+</script>
 </body>
 </html>

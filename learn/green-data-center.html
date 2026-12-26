@@ -49,6 +49,8 @@
   footer{text-align:center;padding:24px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);}
   .upd{border-left:4px solid #fbbf24;background:rgba(251,191,36,.07);border-radius:0 10px 10px 0;padding:13px 16px;margin:18px 0;font-size:14.5px;}
   .upd b{color:#fbbf24;} .upd del{color:#8a97a8;} .upd ins{color:#6ee7a8;text-decoration:none;font-weight:700;}
+  .tldr{background:linear-gradient(160deg,#0d1b16,#0a1320);border:1px solid #25463b;}
+  .box.tldr ol{margin:8px 0 0 20px;} .box.tldr li{margin:7px 0;}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TED3ERB140"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-TED3ERB140');</script>
@@ -62,6 +64,16 @@
 
   <h1>The Data Center That Feeds You</h1>
   <p class="lead">Right now, AI data centers dump <b>gigawatts of heat into the sky</b> through cooling towers &mdash; while greenhouses, sometimes in the same county, <b>burn natural gas</b> to stay warm. One side's waste is <em>exactly</em> the other side's fuel. Here's the practical design for pairing them &mdash; the loop, the crops, the numbers, the honest risks &mdash; and why regulators just made this inevitable.</p>
+
+  <div class="box tldr">
+    <b>In one minute</b>
+    <ol>
+      <li><b>A data centre turns nearly all its electricity into heat.</b> It is low-grade heat (about 30 to 40 C from air-cooled racks, 45 to 60 C if liquid-cooled), too cool to make power but right for warming a greenhouse. In cold climates heating is 20 to 40 percent of a greenhouse's running cost.</li>
+      <li><b>The design:</b> the greenhouse sits next door and its water loop returns the coolant already chilled, so each side saves money. A storage tank smooths day and night, and both sides keep a backup. As a rough guide, 1 MW of computing could heat 1 to 2 hectares of glass. These are planning numbers, not engineering.</li>
+      <li><b>Why now:</b> Germany requires new data centres to reuse heat, with the share set by when the site is commissioned (10 percent from 1 July 2026, with 15 and 20 percent planned for later years). Reuse also helps with local permits.</li>
+      <li><b>The limits:</b> the heat is worth pennies next to the computing, the greenhouse must be next door, growers must run the farm, and almost no listed pure-play company exists yet.</li>
+    </ol>
+  </div>
 
   <h2>The physics that makes it work (and why nobody did it sooner)</h2>
   <p>A data center converts nearly <b>every watt of electricity into heat.</b> A 10&nbsp;MW facility is, thermally, a 10&nbsp;MW furnace running 24/7/365. The catch: it's <b>low-grade heat</b> &mdash; roughly <b>30&ndash;40&deg;C</b> from air-cooled racks, <b>45&ndash;60&deg;C</b> if the chips are liquid-cooled. That's too cool to make electricity or drive industry, which is why it's historically been thrown away.</p>
