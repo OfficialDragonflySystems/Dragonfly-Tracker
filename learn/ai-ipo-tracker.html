@@ -72,6 +72,7 @@
   #tv-chart{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel);min-height:430px;}
   .upd{border-left:4px solid #fbbf24;background:rgba(251,191,36,.07);border-radius:0 10px 10px 0;padding:13px 16px;margin:18px 0;font-size:14.5px;}
   .upd b{color:#fbbf24;} .upd del{color:#8a97a8;} .upd ins{color:#6ee7a8;text-decoration:none;font-weight:700;}
+  body{overflow-x:clip;}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TED3ERB140"></script>
@@ -91,19 +92,20 @@
   <div class="note" id="asof">Figures as of June 2026, with the SpaceX, OpenAI, Anthropic and Cerebras rows corrected 21 September 2026 (see note below). Lockup countdowns + charts update live in your browser. Hover any <span class="lens-term">dotted term<span class="tip">Like this &mdash; hover any dotted term for a plain-English definition and why it matters.</span></span> for a plain-English explanation.</div>
 
   <h2>How they stack up</h2>
+  <div class="upd"><b>Update, 26 December 2026: Anthropic has listed.</b> <a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm" rel="nofollow">Anthropic&rsquo;s final prospectus</a> priced at $83.00 and the shares trade on Nasdaq as ANT since 19 November, so the Anthropic row, the share-holder table and the lock-up card below now use that document. Read the full four-test reading on <a href="ai-ipo-s1.html">What to Read When the S-1 Drops</a>. The scenario ranges further down were set before any Anthropic numbers were public and have <b>not</b> been re-run. OpenAI: still no public prospectus that we know of; we have not re-checked the dates in its row. Conflict note: the AI model that helped us research this page was made by Anthropic.</div>
   <div class="upd"><b>Corrections, 21 September 2026.</b> An outside review found four stale or mislabelled cells in the table above, all now fixed. <b>(1)</b> The revenue column was headed <del>&ldquo;Revenue (2025)&rdquo;</del> while Anthropic's cell held <b>~$45B run-rate</b> &mdash; a <b>May 2026</b> figure in a 2025 column, with no caveat. Anthropic's 2025 exit run-rate was about <b>$9B</b>; Sacra put the run-rate near $65B by July 2026. The ~20&times; multiple was computed off the hybrid. <b>(2)</b> SpaceX read <del>&ldquo;Debuts Jun 12 2026&rdquo;</del> &rarr; it <ins>listed</ins> that day and has traded for three months. <b>(3)</b> OpenAI read <del>&ldquo;Q4 target&rdquo;</del>; Sam Altman told Fortune on <b>12 September 2026</b> that a 2026 listing would be &ldquo;ill-advised&rdquo; and said &ldquo;I would say not 2026,&rdquo; with 2027 now the target. <b>(4)</b> Cerebras showed a <del>~$23B</del> valuation, which was the <i>pre-IPO target</i>; it priced at $185 on 14 May 2026, raised $5.5B, and closed day one at $311 for about <ins>$66B</ins>. All four are the same failure: a real number kept past the date it described. <a href="corrections.html">Corrections log &rarr;</a></div>
 
-  <table>
+  <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table>
     <thead><tr><th>Company</th><th>Revenue <small>(basis stated per row)</small></th><th>Profitable?</th><th>Valuation</th><th><span class="lens-term">P/Rev<span class="tip">Price-to-revenue: the company's value divided by a year of sales &mdash; how many years of revenue you're paying up front. Higher = pricier / more speculative.</span></span></th><th>Status</th></tr></thead>
     <tbody>
-      <tr><td><span class="tk">SpaceX</span> <small>SPCX</small></td><td>~$18.7B <small>(+33%) + ~$26B/yr AI-compute signed (Anthropic $1.25B/mo, Google $920M/mo &mdash; ramps late 2026)</small></td><td class="bad">No <small>(only Starlink profitable)</small></td><td>~$1.8T at listing</td><td>~100&times;</td><td><b>Listed 12 Jun 2026</b> &middot; $152.05 on 21 Sep</td></tr>
+      <tr><td><span class="tk">SpaceX</span> <small>SPCX</small></td><td>~$18.7B <small>(+33%) + ~$26B/yr AI-compute signed (Anthropic&rsquo;s prospectus lists up to $120.5B of SpaceX AI compute into 2029, about $3.1B a month once delivered; Google $920M/mo per June reporting)</small></td><td class="bad">No <small>(only Starlink profitable)</small></td><td>~$1.8T at listing</td><td>~100&times;</td><td><b>Listed 12 Jun 2026</b> &middot; $152.05 on 21 Sep</td></tr>
       <tr><td><span class="tk">OpenAI</span></td><td>~$25&ndash;30B <span class="lens-term">run-rate<span class="tip">The latest month's sales &times; 12 &mdash; an optimistic annual snapshot that can overstate a fast-moving figure.</span></span></td><td class="bad">No &mdash; loses ~$1.22 per $1</td><td>$850B&ndash;$1T</td><td>~38&times;</td><td>Filed May 22 &middot; <b>not 2026</b> &mdash; Altman, 12 Sep 2026; now targeting 2027</td></tr>
-      <tr><td><span class="tk">Anthropic</span></td><td>~$9B <small>2025 exit run-rate; the ~$45&ndash;47B figure we previously showed here was a <b>May 2026</b> run-rate, and Sacra put it near $65B by July 2026</small></td><td class="bad">No <small>(70% inference margin)</small></td><td>~$965B</td><td>~107&times; <small>on 2025; ~15&times; on the mid-2026 run-rate</small></td><td>Filed Jun 1 &middot; ~Oct target</td></tr>
+      <tr><td><span class="tk">Anthropic</span> <small>ANT</small></td><td>$33.2B <small>in the nine months to 30 Sep 2026 ($4.6B in all of 2025); run-rate ~$81B at 31 Oct (the company&rsquo;s own metric, not a forecast). Source: prospectus</small></td><td class="bad">No <small>(net loss $104.0B in nine months, of which $94.3B is a non-cash fair-value change on notes)</small></td><td>~$1.10T <small>at the $83 IPO price (ours: price &times; 13.22B shares in the prospectus)</small></td><td>~13&times; <small>the October run-rate at the IPO price (ours)</small></td><td><b>Listed 19 Nov 2026</b> at $83.00 &middot; staged lock-up (see below)</td></tr>
       <tr><td><span class="tk">CoreWeave</span> <small>CRWV</small></td><td>$5.13B <small>(+170%)</small></td><td class="bad">No &mdash; $1.17B loss</td><td>public</td><td>~10&times;</td><td>IPO'd Mar 2025</td></tr>
-      <tr><td><span class="tk">Cerebras</span> <small>CBRS</small></td><td>$510M <small>(+76%)</small></td><td class="bad">No &mdash; $76M loss*</td><td>~$66B <small>day-one close; ~$44B at the 21 Sep close of $208.71. ~$23B was the pre-IPO target.</small></td><td>~129&times; <small>at day one; ~87&times; now</small></td><td><b>Priced 14 May 2026</b> at $185, raised $5.5B</td></tr>
+      <tr><td><span class="tk">Cerebras</span> <small>CBRS</small></td><td>$510M <small>(+76%)</small></td><td class="bad">No &mdash; $76M loss*</td><td>~$66B <small>day-one close; ~$44B at the 21 Sep close of $208.71. ~$23B was the pre-IPO target. A media report has it closing at $105.36 on 4 Dec, about 43% below the $185 IPO price; check a live quote.</small></td><td>~129&times; <small>at day one; ~87&times; now</small></td><td><b>Priced 14 May 2026</b> at $185, raised $5.5B</td></tr>
       <tr><td><span class="tk">Quantinuum</span> <small>QNT</small></td><td>$30.9M <small>(+34%)</small></td><td class="bad">No &mdash; $193M loss</td><td>~$13B</td><td class="warn">~400&times;</td><td>IPO'd Jun 4 2026</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p style="color:var(--muted);font-size:13px">* Cerebras shows a GAAP profit, but it's a one-time accounting gain on a contract with its largest customer (G42). Strip it out and it lost ~$76M &mdash; on a customer base that is ~86% one region (UAE).</p>
   <div class="note"><b>The throughline:</b> the revenue spread is ~1,000&times; &mdash; and <b>not one is profitable all-in.</b> That's the single biggest predictor of how an IPO ages. <b>The nuance that changed in June:</b> SpaceX is now the only one with a <i>dated, contracted path</i> out &mdash; ~$26B/yr of signed compute revenue (Anthropic + Google) ramping from late 2026. Signed isn't earned: serving that compute costs billions in GPUs and power, both deals carry 90-day outs, and xAI still burns ~$6.4B/yr. But if the ramp holds, SpaceX could turn all-in profitable in 2027 &mdash; which would also start the <a href="spacex-ipo-aftermath.html">S&amp;P 500 eligibility clock</a> (the index requires GAAP profitability). Watch the first public earnings, not the press releases.</div>
 
@@ -160,7 +162,7 @@
     <tbody>
       <tr><td class="tk">SpaceX</td><td class="bad">~5%</td><td>~Dec 2026</td><td>Musk ~84% of the vote (10&times; super-shares); ~95% retained</td></tr>
       <tr><td class="tk">OpenAI</td><td>sliver (TBD)</td><td>~180d post-pricing</td><td>Microsoft 27% &middot; Foundation 26% &middot; employees 25% &middot; VCs 13%</td></tr>
-      <tr><td class="tk">Anthropic</td><td>sliver (TBD)</td><td>~180d post-pricing</td><td>Amazon 21% &middot; Google 15% &middot; founders/staff/VCs ~64%</td></tr>
+      <tr><td class="tk">Anthropic</td><td>~7% <small>(ours: 980M shares sold &divide; 13.2B outstanding)</small></td><td>Staged from 19 Nov 2026; last listed tranche ~17 May 2027</td><td>Amazon 14.6% &middot; Google 13.4% of outstanding stock after the offering; 50.1% of the votes sit in one founders&rsquo; share (prospectus)</td></tr>
       <tr><td class="tk">Cerebras</td><td class="bad">~8%</td><td>~Nov 2026</td><td>founders + VCs + G42-linked</td></tr>
       <tr><td class="tk">Quantinuum</td><td class="bad">~18%</td><td>~Dec 1 2026</td><td>Honeywell + Cambridge Quantum ~82% (Honeywell ~49% vote)</td></tr>
     </tbody>
@@ -179,6 +181,8 @@
       <tr><td class="tk">Quantinuum</td><td>~400&times;</td><td>Pre-revenue option; Honeywell ~82% = supply wall</td><td class="bad"><b>deepest ~60&ndash;85%</b></td></tr>
     </tbody>
   </table>
+
+  <p style="color:var(--muted);font-size:13px"><b>Stale on purpose, and labelled:</b> the ranges above, including the Anthropic row&rsquo;s &ldquo;~20&times;&rdquo; and &ldquo;best margins&rdquo;, were set before the prospectus. On the prospectus, the multiple at the IPO price is about 13&times; the October run-rate (ours), and media reports say the shares have since traded far above $83. Treat the ranges as our old guess, not a forecast.</p>
 
   <h2>Lockup-expiry watch</h2>
   <p style="color:var(--muted)">The supply cliff. ~180 days after listing, insider shares unlock &mdash; historically a better entry than day one.</p>
@@ -233,7 +237,7 @@
     {name:"Cerebras (CBRS)",  ipo:"2026-05-15", note:"Priced ~May 2026"},
     {name:"CoreWeave (CRWV)", ipo:"2025-03-28", note:"Lockup already expired (-33%)"},
     {name:"OpenAI",           ipo:null,         note:"Not priced - Altman ruled out 2026 on Sep 12; targeting 2027"},
-    {name:"Anthropic",        ipo:null,         note:"Not priced yet - ~Oct target"}
+    {name:"Anthropic (ANT) - last tranche; staged since 19 Nov", ipo:"2026-11-18", note:"Staged lock-up; see update box"}
   ];
   var box = document.getElementById("lockups"), now = new Date();
   lockups.forEach(function(c){
