@@ -57,6 +57,8 @@
   .updates .uh{color:var(--accent);font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:11px;margin-bottom:4px;}
   .updates p{margin:5px 0;color:var(--muted);font-size:13.5px;}
   .updates b{color:#fff;} .updates del{color:#8a97a8;} .updates ins{color:var(--good);text-decoration:none;font-weight:700;}
+  .def{border-bottom:1px dashed var(--accent);cursor:help;color:#cfeee7;}
+  #dtip{position:fixed;z-index:99999;max-width:300px;background:#0a1a16;color:#d7f5ee;border:1px solid rgba(94,234,212,.4);border-radius:9px;padding:10px 13px;font-size:12.5px;line-height:1.55;box-shadow:0 8px 26px rgba(0,0,0,.6);pointer-events:none;opacity:0;transition:opacity .14s;display:none;text-align:left;}
 </style>
 <style>.wrap li,.wrap p,.wrap div{overflow-wrap:anywhere}.wrap svg{max-width:100%;height:auto}.wrap .tw{position:relative;overflow-x:auto}</style>
 </head>
@@ -88,7 +90,7 @@
       <li><b>Acre-foot:</b> the amount of water that covers one acre a foot deep, about 325,851 US gallons. Water reports use it because the numbers are huge.</li>
       <li><b>Applied, withdrawn, consumed:</b> put on, taken from a source, and not returned. Section 1 explains why the difference matters.</li>
       <li><b>Hyperscale and colocation:</b> hyperscale means the giant data centres run by the biggest cloud companies; colocation means buildings where many companies rent space for their own servers.</li>
-      <li><b>Direct and indirect water:</b> direct is the water a data centre itself uses, mostly for cooling; indirect is the water used at power plants to make the electricity it draws.</li>
+      <li><b>Direct and indirect water:</b> direct is the water a data centre itself uses, mostly for <span class="def" data-d="Removing the heat that computer chips give off. Some systems evaporate water to do it, which uses the water up.">cooling</span>; indirect is the water used at power plants to make the electricity it draws.</li>
       <li><b>mgd:</b> million gallons a day. One billion gallons a day is 1,000 mgd.</li>
       <li><b>Modelled estimate:</b> a number produced by a computer model from other data, not a count taken at the source.</li>
     </ul>
@@ -98,11 +100,11 @@
   <p>Water gets <b>withdrawn</b> (taken from a river or well), <b>applied</b> (put on a lawn or fairway) or <b>consumed</b> (not returned to the local water system, mostly through evaporation). A comparison is only fair when both sides use the same one, for the same year and the same place. That is the whole problem with this claim.</p>
 
   <h2>2. The golf side</h2>
-  <p>The best national source is the 2024 water survey of US golf courses. It was commissioned by the Golf Course Superintendents Association of America, administered by the National Golf Foundation, and analysed by two named researchers.<sup><a href="#s1">1</a></sup><sup><a href="#s2">2</a></sup> Responses came from 1,687 facilities, about 12 percent of the roughly 13,950 US golf facilities, and the results are weighted to represent the country. Reports based only on estimated volumes were left out. The survey projects that golf facilities applied 1,631,915 acre-feet of water in 2024. At about 325,851 US gallons per acre-foot, that is roughly 531 billion gallons a year, or about 1.45 billion a day averaged over 2024. It is <b>applied</b> water: what was put on the turf. It is a survey projection, not a nationwide meter reading.<sup><a href="#s1">1</a></sup></p>
+  <p>The best national source is the 2024 water survey of US golf courses. It was commissioned by the Golf Course Superintendents Association of America, administered by the National Golf Foundation, and analysed by two named researchers.<sup><a href="#s1">1</a></sup><sup><a href="#s2">2</a></sup> Responses came from 1,687 facilities, about 12 percent of the roughly 13,950 US golf facilities, and the results are weighted to represent the country. Reports based only on estimated volumes were left out. The survey projects that golf facilities applied 1,631,915 <span class="def" data-d="A volume of water: one acre covered one foot deep, about 325,851 US gallons.">acre-feet</span> of water in 2024. At about 325,851 US gallons per acre-foot, that is roughly 531 billion gallons a year, or about 1.45 billion a day averaged over 2024. It is <b>applied</b> water: what was put on the turf. It is a survey projection, not a nationwide meter reading.<sup><a href="#s1">1</a></sup></p>
   <p>Two things to know about the trend. Projected applied water is down about 31 percent since 2005 and about 3 percent since 2020.<sup><a href="#s1">1</a></sup><sup><a href="#s3">3</a></sup> But the number of facilities also fell, from about 16,050 in 2005 to about 13,950 in 2024, so part of the decline is courses closing, not courses using less. And recycled water supplied about 18 percent of the water applied in 2024 (296,454 acre-feet; the report&rsquo;s source chart rounds it to 19 percent).<sup><a href="#s1">1</a></sup></p>
 
   <h2>3. The data-centre side</h2>
-  <p>Lawrence Berkeley National Laboratory&rsquo;s December 2024 report on US data centres gives <b>modelled estimates</b> for 2023, not metered totals.<sup><a href="#s4">4</a></sup> Direct consumption, on site and mostly for cooling, was 66 billion litres, about 17.4 billion gallons. Indirect consumption, the water used to generate the electricity the data centres draw, was nearly 800 billion litres, about 211 billion gallons. The indirect figure is allocated from the regional power mix where the data centres are, so it includes things like evaporation from hydroelectric reservoirs, and it is not a count of any one facility&rsquo;s supply. It is about twelve times the direct figure. Both are consumption. A June 2026 &ldquo;2025 Update&rdquo; to the report revises electricity estimates; we read its text and found no new water figures.<sup><a href="#s5">5</a></sup></p>
+  <p>Lawrence Berkeley National Laboratory&rsquo;s December 2024 report on US data centres gives <b>modelled estimates</b> for 2023, not metered totals.<sup><a href="#s4">4</a></sup> Direct <span class="def" data-d="Water that is used up and not returned to where it came from, mostly because it evaporates. Different from withdrawal.">consumption</span>, on site and mostly for cooling, was 66 billion litres, about 17.4 billion gallons. Indirect consumption, the water used to generate the electricity the data centres draw, was nearly 800 billion litres, about 211 billion gallons. The indirect figure is allocated from the regional power mix where the data centres are, so it includes things like evaporation from hydroelectric reservoirs, and it is not a count of any one facility&rsquo;s supply. It is about twelve times the direct figure. Both are consumption. A June 2026 &ldquo;2025 Update&rdquo; to the report revises electricity estimates; we read its text and found no new water figures.<sup><a href="#s5">5</a></sup></p>
 
   <h2>4. Putting them together</h2>
   <div class="tw">
@@ -187,7 +189,7 @@
   </ul>
 
   <h2>6. Other uses, for scale only</h2>
-  <p>The US Geological Survey&rsquo;s 2020 estimates, which are computer-modelled and not the older county surveys, put crop irrigation at about 108 billion gallons a day withdrawn, power plants at about 80 billion and public water supply at about 36 billion.<sup><a href="#s6">6</a></sup> Different USGS releases give slightly different numbers for these, so treat them as rounded. Golf&rsquo;s 1.45 billion a day is about 1.3 percent of the crop-irrigation figure, but it compares a 2024 applied number with a 2020 withdrawal number for the lower 48 states, so it is a sense of scale, not a share.</p>
+  <p>The US Geological Survey&rsquo;s 2020 estimates, which are computer-modelled and not the older county surveys, put crop irrigation at about 108 billion gallons a day withdrawn, power plants at about 80 billion and public water supply at about 36 billion.<sup><a href="#s6">6</a></sup> Different USGS releases give slightly different numbers for these, so treat them as rounded. Golf&rsquo;s 1.45 billion a day is about 1.3 percent of the crop-irrigation figure, but it compares a 2024 applied number with a 2020 <span class="def" data-d="Water taken from a river, lake or aquifer. Some is returned afterward; the part that is not returned is &#x27;consumption&#x27;.">withdrawal</span> number for the lower 48 states, so it is a sense of scale, not a share.</p>
   <p>The Environmental Protection Agency&rsquo;s WaterSense page says residential outdoor water use is nearly 8 billion gallons a day.<sup><a href="#s7">7</a></sup> The page does not say how that was measured. An EPA technical document traces it to a per-person estimate from 2015 USGS data and a 2016 study of indoor use, so it is an old derived estimate, not a recent meter count.<sup><a href="#s8">8</a></sup> By that figure, home outdoor use is on the order of five times golf&rsquo;s applied water, with the same caveats.</p>
 
   <h3 style="margin-top:22px;">All of it side by side, per day</h3>
@@ -209,7 +211,7 @@
   <p>The honest worries are growth and location, and for those you need local data: a utility&rsquo;s monthly demand, its supply mix, drought rules, and what happens to the water afterwards.</p>
 
   <h2>8. What we could not confirm</h2>
-  <div class="flag">A national estimate of how much golf irrigation is consumed; a national map of data-centre water by stressed watershed; how much of data centres&rsquo; water is reclaimed; hyperscale-only water use in 2023; and why the golf survey&rsquo;s own documents give slightly different facility counts and survey lengths (we noted the differences, not resolved them). We did not trace the viral claim to an original post.</div>
+  <div class="flag">A national estimate of how much golf irrigation is consumed; a national map of data-centre water by stressed <span class="def" data-d="The land area that drains into a particular river or lake. A &#x27;stressed&#x27; watershed is one where demand is close to the supply.">watershed</span>; how much of data centres&rsquo; water is reclaimed; hyperscale-only water use in 2023; and why the golf survey&rsquo;s own documents give slightly different facility counts and survey lengths (we noted the differences, not resolved them). We did not trace the viral claim to an original post.</div>
 
   <h2>9. Five questions to ask of any &ldquo;X uses more water than Y&rdquo; claim</h2>
   <ol style="margin-left:22px;">
@@ -220,6 +222,8 @@
     <li>Is the basis written next to the ratio?</li>
   </ol>
 
+  <h2>Explain it to a friend</h2>
+  <p>Two neighbours each say the other one wastes more water. One counts the water sprayed on the lawn. The other counts the water that evaporated and never came back, in a different year. Neither number is wrong, but you cannot compare them. That is the problem with &ldquo;golf uses X times more than data centres&rdquo; claims. The one thing to keep: before believing a comparison, ask whether both numbers measure the same thing (water applied or water consumed), in the same year, in the same place.</p>
   <h2>Our call</h2>
   <div class="box"><b>About 40 percent:</b> by 31 December 2027, Lawrence Berkeley National Laboratory or the US Department of Energy will publish new national estimates of data-centre water consumption for 2024 or later. <b>Starting state, 28 October 2026:</b> the latest water estimates are for 2023, in the December 2024 report; the June 2026 &ldquo;2025 Update&rdquo; has no water figures. <b>Resolution source:</b> the laboratory&rsquo;s data-centre publications page. We will publish the result either way.</div>
 
@@ -248,5 +252,18 @@
 <script src="share.js"></script>
 <script src="capture.js"></script>
 <script src="/learn/share-box.js" defer></script>
+<!-- hover/tap-to-define -->
+<script>
+(function(){
+  var tip=document.getElementById('dtip')||(function(){var d=document.createElement('div');d.id='dtip';document.body.appendChild(d);return d;})();
+  function show(el){var t=el.getAttribute('data-d');if(!t)return;tip.textContent=t;tip.style.display='block';var r=el.getBoundingClientRect();var w=tip.offsetWidth,h=tip.offsetHeight;var left=Math.max(8,Math.min(r.left+r.width/2-w/2,window.innerWidth-w-8));var top=r.top-h-9;if(top<8)top=r.bottom+9;tip.style.left=left+'px';tip.style.top=top+'px';tip.style.opacity='1';}
+  function hide(){tip.style.opacity='0';tip.style.display='none';}
+  function tgt(e){return (e.target&&e.target.closest)?e.target.closest('.def'):null;}
+  document.addEventListener('mouseover',function(e){var t=tgt(e);if(t)show(t);});
+  document.addEventListener('mouseout',function(e){if(tgt(e))hide();});
+  document.addEventListener('click',function(e){var t=tgt(e);if(t){e.preventDefault();show(t);}else hide();});
+  document.addEventListener('scroll',hide,true);
+})();
+</script>
 </body>
 </html>
