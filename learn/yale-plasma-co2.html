@@ -57,6 +57,8 @@
   .updates .uh{color:var(--accent);font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:11px;margin-bottom:4px;}
   .updates p{margin:5px 0;color:var(--muted);font-size:13.5px;}
   .updates b{color:#fff;} .updates del{color:#8a97a8;} .updates ins{color:var(--good);text-decoration:none;font-weight:700;}
+  .def{border-bottom:1px dashed var(--accent);cursor:help;color:#cfeee7;}
+  #dtip{position:fixed;z-index:99999;max-width:300px;background:#0a1a16;color:#d7f5ee;border:1px solid rgba(94,234,212,.4);border-radius:9px;padding:10px 13px;font-size:12.5px;line-height:1.55;box-shadow:0 8px 26px rgba(0,0,0,.6);pointer-events:none;opacity:0;transition:opacity .14s;display:none;text-align:left;}
 </style>
 </head>
 <body>
@@ -68,21 +70,21 @@
 <div class="wrap">
   <div class="kick">The Lens &middot; Checking a Claim</div>
   <h1>A Viral Post Says Plasma Can Turn CO2 Into Fuel. Here Is What the Yale Paper Says.</h1>
-  <p class="lead">A post circulating this month says Yale scientists found a way to turn carbon dioxide into fuel using plasma, <b>powered by solar energy whenever it is available</b>. The chemistry in the paper is real. The practical claims mostly come from the researchers&rsquo; own release, and nobody has shown them beyond the lab.</p>
+  <p class="lead">A post circulating this month says Yale scientists found a way to turn carbon dioxide into fuel using <span class="def" data-d="An electrically charged gas, the fourth state of matter, made by adding a lot of energy. It can split molecules apart.">plasma</span>, <b>powered by solar energy whenever it is available</b>. The chemistry in the paper is real. The practical claims mostly come from the researchers&rsquo; own release, and nobody has shown them beyond the lab.</p>
   <p class="byline">Dragonfly Lens &middot; 27 October 2026 &middot; Checked against the paper&rsquo;s abstract and public supplement and Yale&rsquo;s own release. We have not read the paper&rsquo;s subscription main text.</p>
 
   <div class="box tldr">
     <h3 style="margin-top:0;">In one minute</h3>
     <ul style="margin-bottom:2px;">
       <li><b>Confirmed:</b> plasma plus a copper catalyst makes chemicals the catalyst alone did not, under the tested conditions.<sup><a href="#s1">1</a></sup></li>
-      <li><b>The researchers&rsquo; own claims:</b> &ldquo;turnkey&rdquo;, runs on intermittent renewable power, could retrofit an existing plant. These are statements, not tested results.<sup><a href="#s3">3</a></sup></li>
+      <li><b>The researchers&rsquo; own claims:</b> &ldquo;turnkey&rdquo;, runs on <span class="def" data-d="Power that comes and goes with the weather, such as solar at midday or wind when it blows.">intermittent</span> renewable power, could retrofit an existing plant. These are statements, not tested results.<sup><a href="#s3">3</a></sup></li>
       <li><b>Not shown:</b> a solar or variable-power test, a whole-system energy figure, a cost, or anything at plant scale.</li>
       <li><b>Worth knowing:</b> adding plasma did not always make the electrode side more efficient. For ethanol it got worse at high plasma power.<sup><a href="#s2">2</a></sup></li>
     </ul>
   </div>
 
   <h2>1. What is confirmed</h2>
-  <p>The study was published in <i>Nature Catalysis</i> on 7 September 2026, and Yale&rsquo;s release followed on 14 September.<sup><a href="#s1">1</a></sup><sup><a href="#s3">3</a></sup> Researchers led by Professor Lea Winter combined plasma with an electrocatalyst. Plasma activates carbon dioxide before it reaches a copper catalyst. Under the tested conditions this opens reaction routes that the electrocatalyst alone did not produce, giving methanol, acetylene, ethane, propane, butane and butanol. In the abstract, the authors report that feeding in both carbon dioxide and carbon monoxide raised the output of products with three or more carbon atoms by 3.3 times, and of alcohols by 1.5 times, compared with the electrocatalyst alone.<sup><a href="#s1">1</a></sup> Yale describes the system as running at room temperature and atmospheric pressure. The research was supported by a US Department of Energy Early Career Research Program award and by the Yale Center for Natural Carbon Capture.</p>
+  <p>The study was published in <i>Nature Catalysis</i> on 7 September 2026, and Yale&rsquo;s release followed on 14 September.<sup><a href="#s1">1</a></sup><sup><a href="#s3">3</a></sup> Researchers led by Professor Lea Winter combined plasma with an electrocatalyst. Plasma activates carbon dioxide before it reaches a copper catalyst. Under the tested conditions this opens reaction routes that the electrocatalyst alone did not produce, giving methanol, acetylene, ethane, propane, butane and butanol. In the abstract, the authors report that feeding in both carbon dioxide and carbon monoxide raised the output of products with three or more carbon atoms by 3.3 times, and of alcohols by 1.5 times, compared with the electrocatalyst alone.<sup><a href="#s1">1</a></sup> Yale describes the system as running at room temperature and atmospheric pressure. The research was supported by a US Department of Energy Early Career Research Program award and by the Yale Center for Natural <span class="def" data-d="Removing carbon dioxide from exhaust gases or the air so it is not released, then storing or using it.">Carbon Capture</span>.</p>
 
   <h2>2. What the researchers say about practical use</h2>
   <p>These are the researchers&rsquo; statements in Yale&rsquo;s release, not results the paper shows. Winter is quoted: &ldquo;And it&rsquo;s a turnkey process. You can switch it on or shut it off at will based on when electricity is available. It can also operate directly with intermittent renewable electricity, so we could see retrofitting an existing plant, and then you don&rsquo;t need to build an entire new factory around it.&rdquo;<sup><a href="#s3">3</a></sup><sup><a href="#s4">4</a></sup> She is also quoted saying the system is easy to scale out because it runs at atmospheric pressure and room temperature.</p>
@@ -100,7 +102,7 @@
   <p>The authors also run a preliminary economic estimate, based on assumed values of a 10 square centimetre electrode and 1.4 watts of plasma, and say that even a modest gain in overall efficiency would justify a substantial amount of plasma energy.<sup><a href="#s2">2</a></sup> That is the authors&rsquo; argument from a model, not a measured factory energy balance. They also caution that the simulated absolute quantities may not reflect the real system.</p>
 
   <h2>6. What we could not confirm</h2>
-  <div class="flag">The energy used per tonne of product for the whole system, a cost, an industrial throughput, any test on solar or variable power, and the exact wording of the viral post, which we did not keep. We also did not read the paper&rsquo;s main text, or the independent commentary that <i>Nature Catalysis</i> published on 12 October 2026, &ldquo;Gas-diffusion electrode meets plasma&rdquo; by R. Mohan Sankaran.<sup><a href="#s5">5</a></sup></div>
+  <div class="flag">The energy used per <span class="def" data-d="A metric ton: 1,000 kilograms, about 2,205 pounds.">tonne</span> of product for the whole system, a cost, an industrial throughput, any test on solar or variable power, and the exact wording of the viral post, which we did not keep. We also did not read the paper&rsquo;s main text, or the independent commentary that <i>Nature Catalysis</i> published on 12 October 2026, &ldquo;Gas-diffusion electrode meets plasma&rdquo; by R. Mohan Sankaran.<sup><a href="#s5">5</a></sup></div>
 
   <h2>7. Why it matters, and what would change this</h2>
   <p>Carbon dioxide is hard to break apart, and turning it into useful chemicals without high heat or pressure would be a real advance. This is a lab result with promising chemistry and an open energy question. Whether it becomes a process that pays depends on the whole-system energy cost, along with product selectivity and production rates, which the authors themselves list as things to improve. What would change our assessment: the main text&rsquo;s energy and efficiency tables, a demonstration beyond the lab, a test on variable power, or a cost estimate from the researchers or an independent source.</p>
@@ -125,5 +127,18 @@
 <script src="share.js"></script>
 <script src="capture.js"></script>
 <script src="/learn/share-box.js" defer></script>
+<!-- hover/tap-to-define -->
+<script>
+(function(){
+  var tip=document.getElementById('dtip')||(function(){var d=document.createElement('div');d.id='dtip';document.body.appendChild(d);return d;})();
+  function show(el){var t=el.getAttribute('data-d');if(!t)return;tip.textContent=t;tip.style.display='block';var r=el.getBoundingClientRect();var w=tip.offsetWidth,h=tip.offsetHeight;var left=Math.max(8,Math.min(r.left+r.width/2-w/2,window.innerWidth-w-8));var top=r.top-h-9;if(top<8)top=r.bottom+9;tip.style.left=left+'px';tip.style.top=top+'px';tip.style.opacity='1';}
+  function hide(){tip.style.opacity='0';tip.style.display='none';}
+  function tgt(e){return (e.target&&e.target.closest)?e.target.closest('.def'):null;}
+  document.addEventListener('mouseover',function(e){var t=tgt(e);if(t)show(t);});
+  document.addEventListener('mouseout',function(e){if(tgt(e))hide();});
+  document.addEventListener('click',function(e){var t=tgt(e);if(t){e.preventDefault();show(t);}else hide();});
+  document.addEventListener('scroll',hide,true);
+})();
+</script>
 </body>
 </html>

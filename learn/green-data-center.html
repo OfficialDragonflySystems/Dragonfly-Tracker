@@ -51,6 +51,8 @@
   .upd b{color:#fbbf24;} .upd del{color:#8a97a8;} .upd ins{color:#6ee7a8;text-decoration:none;font-weight:700;}
   .tldr{background:linear-gradient(160deg,#0d1b16,#0a1320);border:1px solid #25463b;}
   .box.tldr ol{margin:8px 0 0 20px;} .box.tldr li{margin:7px 0;}
+  .def{border-bottom:1px dashed var(--accent);cursor:help;color:#cfeee7;}
+  #dtip{position:fixed;z-index:99999;max-width:300px;background:#0a1a16;color:#d7f5ee;border:1px solid rgba(94,234,212,.4);border-radius:9px;padding:10px 13px;font-size:12.5px;line-height:1.55;box-shadow:0 8px 26px rgba(0,0,0,.6);pointer-events:none;opacity:0;transition:opacity .14s;display:none;text-align:left;}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TED3ERB140"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-TED3ERB140');</script>
@@ -97,18 +99,18 @@
   [ back to the data center as PRE-CHILLED coolant ]</div>
   <p>This is the part most write-ups miss: done right, it's not charity &mdash; <b>the greenhouse replaces part of the data center's cooling plant.</b> Water comes back cooler than it left. The DC spends less on chillers; the greenhouse spends almost nothing on heat. <em>That's</em> the yin-yang: each side is the other's missing organ.</p>
   <ul>
-    <li><b>Liquid cooling (direct-to-chip) is the unlock.</b> At 45&ndash;60&deg;C water, you can heat a greenhouse directly through a simple heat exchanger. Air-cooled 30&ndash;35&deg;C exhaust works too but usually needs a <b>heat pump</b> boost (still cheap: you're lifting 10&ndash;15&deg;C, not 40).</li>
+    <li><b><span class="def" data-d="Pumping coolant directly to the chips instead of blowing air over them. Needed at the power densities of AI hardware.">Liquid cooling</span> (direct-to-chip) is the unlock.</b> At 45&ndash;60&deg;C water, you can heat a greenhouse directly through a simple heat exchanger. Air-cooled 30&ndash;35&deg;C exhaust works too but usually needs a <b><span class="def" data-d="A device that moves heat from a cooler place to a warmer one, like a fridge run backwards, to raise lukewarm waste heat to a useful temperature. It uses electricity.">heat pump</span></b> boost (still cheap: you're lifting 10&ndash;15&deg;C, not 40).</li>
     <li><b>Thermal storage tank</b> (insulated water) buffers the mismatch: the DC makes heat flat-out 24/7; the greenhouse wants most of it on winter nights. A day-scale tank smooths it.</li>
     <li><b>Backup boiler stays installed.</b> The greenhouse must survive a DC maintenance window; the DC must survive greenhouse downtime (a dry cooler as bypass). Neither side bets its life on the other &mdash; they just save money when both run, which is nearly always.</li>
   </ul>
 
   <h3>3. Sizing: how much glass per megawatt?</h3>
-  <p>Rough, honest arithmetic for a cold climate: a heated greenhouse needs on the order of <b>300&ndash;500&nbsp;kWh of heat per m&sup2; per year</b>. One MW of IT load produces ~8,760&nbsp;MWh of heat a year. Even capturing only part of it usefully:</p>
+  <p>Rough, honest arithmetic for a cold climate: a heated greenhouse needs on the order of <b>300&ndash;500&nbsp;kWh of heat per m&sup2; per year</b>. One MW of IT load produces ~8,760&nbsp;<span class="def" data-d="Megawatt-hour: the energy used by running one megawatt for one hour, equal to 1,000 kilowatt-hours.">MWh</span> of heat a year. Even capturing only part of it usefully:</p>
   <table>
     <tr><th>Data center size</th><th>Greenhouse it can heat (approx)</th><th>What that grows</th></tr>
     <tr><td>1 MW (edge/AI node)</td><td>~1&ndash;2 hectares</td><td>~500&ndash;1,000 tonnes of tomatoes/yr</td></tr>
     <tr><td>10 MW (regional)</td><td>~10&ndash;20 ha</td><td>a serious commercial grow operation</td></tr>
-    <tr><td>100 MW (AI campus)</td><td>~100+ ha potential</td><td>district heating + greenhouse cluster</td></tr>
+    <tr><td>100 MW (AI campus)</td><td>~100+ ha potential</td><td><span class="def" data-d="A network of insulated pipes carrying hot water from one source to many buildings, instead of each building running its own furnace.">district heating</span> + greenhouse cluster</td></tr>
   </table>
   <p class="lead" style="font-size:14px;margin-top:4px;">Treat these as order-of-magnitude planning numbers &mdash; climate, capture efficiency, and glass type move them a lot. The point: <b>even one modest AI building can heat a farm.</b></p>
 
@@ -130,7 +132,7 @@
   <h2>Why the economics actually close now</h2>
   <ul>
     <li><b>Regulation:</b> Germany <b>mandates</b> heat reuse for new data centers, and the tier is set by <b>when a facility is commissioned</b> &mdash; not a deadline every site ratchets toward. Under EnEfG &sect;11(2): commissioned from <b>1 July 2026</b>, at least <b>10%</b> reused energy; from <b>1 July 2027</b>, a <i>planned</i> <b>15%</b>; from <b>1 July 2028</b>, a <i>planned</i> <b>20%</b>. A site built in 2026 stays on the 10% tier permanently. The requirement is an annual average, due at the latest two years after commissioning. The EU is moving the same way. What was PR is becoming a permit condition.</li>
-    <li><b>The NIMBY unlock (the underrated one):</b> communities everywhere are fighting data centers. A campus that heats the town's greenhouses &mdash; or its homes, as Microsoft and Fortum are doing for 250,000 people in Finland &mdash; flips the town meeting from opposition to invitation. <b>In the AI buildout, faster permitting is worth more than the heat.</b></li>
+    <li><b>The <span class="def" data-d="&#x27;Not in my back yard&#x27;: local opposition to a project, often from people who support it in general.">NIMBY</span> unlock (the underrated one):</b> communities everywhere are fighting data centers. A campus that heats the town's greenhouses &mdash; or its homes, as Microsoft and Fortum are doing for 250,000 people in Finland &mdash; flips the town meeting from opposition to invitation. <b>In the AI buildout, faster permitting is worth more than the heat.</b></li>
     <li><b>It's already operating:</b> QScale's L&eacute;vis, Quebec campus is designed to feed surplus heat to neighboring greenhouses; SAI.TECH runs a greenhouse demo in Ohio; Microsoft's underwater-server experiments proved the reliability math years ago. This blueprint is assembled from working parts, not invented.</li>
     <li><b>Food security bonus:</b> cold countries import an absurd share of winter vegetables. Heat that would've been vented becomes local winter food &mdash; the kind of "extra useful" that voters, and increasingly regulators, reward.</li>
   </ul>
@@ -138,7 +140,7 @@
   <div class="warnbox">
     <h4>&#9888; The honest limits</h4>
     <ul style="margin:4px 0 0 18px;">
-      <li><b>Heat is pennies next to compute.</b> The DC's motive is cooling savings + permits + ESG, not heat profit. Design around that reality &mdash; don't build a business case that needs heat revenue to matter to the operator.</li>
+      <li><b>Heat is pennies next to compute.</b> The DC's motive is cooling savings + permits + <span class="def" data-d="Environmental, social and governance: a way of rating companies on things beyond profit, such as emissions and how the board is run.">ESG</span>, not heat profit. Design around that reality &mdash; don't build a business case that needs heat revenue to matter to the operator.</li>
       <li><b>Co-location is unforgiving.</b> No adjacent land, no project. This is for new builds and edge sites, not retrofits downtown.</li>
       <li><b>Growers must be growers.</b> The greenhouse side lives or dies on agricultural operating skill; the tech side cannot substitute for it.</li>
       <li><b>Investable pure-plays barely exist yet.</b> QScale and Panthalassa are private; the public exposure today is utilities like Fortum and DC operators with reuse mandates. This is a <em>theme to track</em>, not a ticker to chase.</li>
@@ -149,7 +151,7 @@
 
   <h2>The bigger pattern (our actual thesis)</h2>
   <p>Space data centers, ocean data centers, nuclear-powered data centers, greenhouse-paired data centers &mdash; strip the venue away and it's all the <b>same trade: whoever solves power and cooling for AI wins.</b> The greenhouse pairing is special because it's the only one where the solution <em>also feeds people</em> &mdash; waste turned into warmth turned into food. Not every good idea needs a rocket.</p>
-  <p><b>Bet the bottleneck, not the venue</b> &mdash; and be specific about which bottleneck. Power and cooling are the <b>binding</b> constraint: they set how fast capacity comes online. They are not the same as the <b>fragile</b> single points of failure further up the chain &mdash; EUV lithography, advanced substrates, rare-earth separation &mdash; which would stop the buildout rather than slow it. We use both words deliberately now; we did not always. The full distinction, and the map, is in <a href="picks-and-shovels.html">picks and shovels</a>.</p>
+  <p><b>Bet the bottleneck, not the venue</b> &mdash; and be specific about which bottleneck. Power and cooling are the <b>binding</b> constraint: they set how fast capacity comes online. They are not the same as the <b>fragile</b> <span class="def" data-d="One supplier, factory or country that, if it stopped, would halt a whole industry.">single points of failure</span> further up the chain &mdash; EUV lithography, advanced substrates, rare-earth separation &mdash; which would stop the buildout rather than slow it. We use both words deliberately now; we did not always. The full distinction, and the map, is in <a href="picks-and-shovels.html">picks and shovels</a>.</p>
 
   <p class="disc">Educational, not investment advice, and the engineering figures are order-of-magnitude planning numbers &mdash; real projects need real thermal engineering. Dragonfly Lens is not a registered investment advisor. Sources include EESI, InformationWeek, RESET, Hortinergy, and project announcements from Microsoft/Fortum, QScale, and SAI.TECH (2025&ndash;2026).</p>
 </div>
@@ -160,5 +162,18 @@
 <script src="share.js"></script>
 <script src="capture.js"></script>
 <script src="/learn/share-box.js" defer></script>
+<!-- hover/tap-to-define -->
+<script>
+(function(){
+  var tip=document.getElementById('dtip')||(function(){var d=document.createElement('div');d.id='dtip';document.body.appendChild(d);return d;})();
+  function show(el){var t=el.getAttribute('data-d');if(!t)return;tip.textContent=t;tip.style.display='block';var r=el.getBoundingClientRect();var w=tip.offsetWidth,h=tip.offsetHeight;var left=Math.max(8,Math.min(r.left+r.width/2-w/2,window.innerWidth-w-8));var top=r.top-h-9;if(top<8)top=r.bottom+9;tip.style.left=left+'px';tip.style.top=top+'px';tip.style.opacity='1';}
+  function hide(){tip.style.opacity='0';tip.style.display='none';}
+  function tgt(e){return (e.target&&e.target.closest)?e.target.closest('.def'):null;}
+  document.addEventListener('mouseover',function(e){var t=tgt(e);if(t)show(t);});
+  document.addEventListener('mouseout',function(e){if(tgt(e))hide();});
+  document.addEventListener('click',function(e){var t=tgt(e);if(t){e.preventDefault();show(t);}else hide();});
+  document.addEventListener('scroll',hide,true);
+})();
+</script>
 </body>
 </html>

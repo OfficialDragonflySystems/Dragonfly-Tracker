@@ -57,6 +57,8 @@
   .updates .uh{color:var(--accent);font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:11px;margin-bottom:4px;}
   .updates p{margin:5px 0;color:var(--muted);font-size:13.5px;}
   .updates b{color:#fff;} .updates del{color:#8a97a8;} .updates ins{color:var(--good);text-decoration:none;font-weight:700;}
+  .def{border-bottom:1px dashed var(--accent);cursor:help;color:#cfeee7;}
+  #dtip{position:fixed;z-index:99999;max-width:300px;background:#0a1a16;color:#d7f5ee;border:1px solid rgba(94,234,212,.4);border-radius:9px;padding:10px 13px;font-size:12.5px;line-height:1.55;box-shadow:0 8px 26px rgba(0,0,0,.6);pointer-events:none;opacity:0;transition:opacity .14s;display:none;text-align:left;}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TED3ERB140"></script>
 <script>
@@ -80,7 +82,7 @@
 
   <div class="updates">
     <div class="uh">Updates to this piece</div>
-    <p><b>2026-10-15 (the overnight example is weaker than we showed):</b> The last row of the table in section 6 says the &ldquo;do not hold a position overnight&rdquo; obligation was <del>&ldquo;still present over 18 years&rdquo;</del> &rarr; <ins>a real return, but mostly exposure rather than an edge</ins>. On 21 September 2026 we tested it further and found that the overnight return is mostly a reward for holding small-company stocks and gold: in gold&rsquo;s down years it was <b>-1.07 basis points a night</b> against +5.88 in its up years, and in Russell 2000 futures&rsquo; down years <b>-0.85</b> against +5.27. We also found the continuous overnight drift fell by 40 to 66 percent after 2021, while the close-to-open return held because it moved into the gaps between trades. The rule in this piece is unchanged: ask who is on the other side and whether they can choose when to trade. What changes is that this row is an example of a constraint nobody can schedule around, not a pattern that pays for free.</p>
+    <p><b>2026-10-15 (the overnight example is weaker than we showed):</b> The last row of the table in section 6 says the &ldquo;do not hold a position overnight&rdquo; obligation was <del>&ldquo;still present over 18 years&rdquo;</del> &rarr; <ins>a real return, but mostly exposure rather than an edge</ins>. On 21 September 2026 we tested it further and found that the overnight return is mostly a reward for holding small-company stocks and gold: in gold&rsquo;s down years it was <b>-1.07 <span class="def" data-d="Hundredths of a percentage point. 25 basis points = 0.25%.">basis points</span> a night</b> against +5.88 in its up years, and in Russell 2000 futures&rsquo; down years <b>-0.85</b> against +5.27. We also found the continuous overnight drift fell by 40 to 66 percent after 2021, while the close-to-open return held because it moved into the gaps between trades. The rule in this piece is unchanged: ask who is on the other side and whether they can choose when to trade. What changes is that this row is an example of a constraint nobody can schedule around, not a pattern that pays for free.</p>
   </div>
 
   <div class="box tldr">
@@ -174,7 +176,7 @@
   <div class="tw"><table>
     <tr><th>The obligation</th><th>Any way around the timing?</th><th>What happened</th></tr>
     <tr><td>Restore a 60/40 portfolio</td><td>Yes &mdash; spread execution, algorithms, auctions, private trades</td><td class="dead-n">Faded to nothing by 2017</td></tr>
-    <tr><td>Maintain a fixed daily leverage ratio</td><td>Yes &mdash; swaps, staged execution, off-exchange</td><td class="dead-n">Also faded after 2017</td></tr>
+    <tr><td>Maintain a fixed daily <span class="def" data-d="Using borrowed money or contracts to control a bigger position than your cash. Gains and losses are both magnified.">leverage</span> ratio</td><td>Yes &mdash; swaps, staged execution, off-exchange</td><td class="dead-n">Also faded after 2017</td></tr>
     <tr><td>Do not <i>hold</i> a position overnight</td><td><b>No</b> &mdash; you hold the risk or you do not</td><td class="strong-n">Still present over 18 years</td></tr>
   </table></div>
 
@@ -195,5 +197,18 @@
 <script src="share.js"></script>
 <script src="capture.js"></script>
 <script src="/learn/share-box.js" defer></script>
+<!-- hover/tap-to-define -->
+<script>
+(function(){
+  var tip=document.getElementById('dtip')||(function(){var d=document.createElement('div');d.id='dtip';document.body.appendChild(d);return d;})();
+  function show(el){var t=el.getAttribute('data-d');if(!t)return;tip.textContent=t;tip.style.display='block';var r=el.getBoundingClientRect();var w=tip.offsetWidth,h=tip.offsetHeight;var left=Math.max(8,Math.min(r.left+r.width/2-w/2,window.innerWidth-w-8));var top=r.top-h-9;if(top<8)top=r.bottom+9;tip.style.left=left+'px';tip.style.top=top+'px';tip.style.opacity='1';}
+  function hide(){tip.style.opacity='0';tip.style.display='none';}
+  function tgt(e){return (e.target&&e.target.closest)?e.target.closest('.def'):null;}
+  document.addEventListener('mouseover',function(e){var t=tgt(e);if(t)show(t);});
+  document.addEventListener('mouseout',function(e){if(tgt(e))hide();});
+  document.addEventListener('click',function(e){var t=tgt(e);if(t){e.preventDefault();show(t);}else hide();});
+  document.addEventListener('scroll',hide,true);
+})();
+</script>
 </body>
 </html>

@@ -74,6 +74,8 @@
 
   footer{text-align:center;padding:32px 24px;color:var(--muted);font-size:12px;border-top:1px solid var(--border);margin-top:60px;}
   footer a{color:var(--lime);}
+  .def{border-bottom:1px dashed var(--accent);cursor:help;color:#cfeee7;}
+  #dtip{position:fixed;z-index:99999;max-width:300px;background:#0a1a16;color:#d7f5ee;border:1px solid rgba(94,234,212,.4);border-radius:9px;padding:10px 13px;font-size:12.5px;line-height:1.55;box-shadow:0 8px 26px rgba(0,0,0,.6);pointer-events:none;opacity:0;transition:opacity .14s;display:none;text-align:left;}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TED3ERB140"></script>
@@ -103,7 +105,7 @@
 
     <h2>The three regimes</h2>
 
-    <p>Dragonfly classifies the market by reading <strong>VIX</strong> &mdash; the implied volatility of the S&amp;P 500, often called the "fear gauge." VIX rises when traders are willing to pay more for downside protection, falls when complacency sets in. It's a real-time temperature reading of risk appetite.</p>
+    <p>Dragonfly classifies the market by reading <strong><span class="def" data-d="A measure of how much traders expect the S&amp;P 500 to swing over the next 30 days, read from option prices. Often called the fear index.">VIX</span></strong> &mdash; the implied <span class="def" data-d="How much and how fast a price swings. High volatility means bigger moves in both directions.">volatility</span> of the S&amp;P 500, often called the "fear gauge." VIX rises when traders are willing to pay more for downside protection, falls when complacency sets in. It's a real-time temperature reading of risk appetite.</p>
 
     <div class="regimes">
       <div class="regime trending">
@@ -121,7 +123,7 @@
       <div class="regime crisis">
         <h3>Crisis</h3>
         <div class="vix-band">VIX &gt; 25</div>
-        <p>Forced-selling market. Fundamental analysis stops working &mdash; everyone is selling everything for liquidity reasons. Even good companies fall hard. Wait it out, or pick from the rubble afterward. Position sizes minimal.</p>
+        <p>Forced-selling market. Fundamental analysis stops working &mdash; everyone is selling everything for <span class="def" data-d="How easily you can buy or sell without moving the price. A liquid market has many buyers and sellers at all times.">liquidity</span> reasons. Even good companies fall hard. Wait it out, or pick from the rubble afterward. Position sizes minimal.</p>
         <p class="mood">The market is panicking.</p>
       </div>
     </div>
@@ -193,5 +195,18 @@
 <script src="share.js"></script>
 <script src="capture.js"></script>
 <script src="/learn/share-box.js" defer></script>
+<!-- hover/tap-to-define -->
+<script>
+(function(){
+  var tip=document.getElementById('dtip')||(function(){var d=document.createElement('div');d.id='dtip';document.body.appendChild(d);return d;})();
+  function show(el){var t=el.getAttribute('data-d');if(!t)return;tip.textContent=t;tip.style.display='block';var r=el.getBoundingClientRect();var w=tip.offsetWidth,h=tip.offsetHeight;var left=Math.max(8,Math.min(r.left+r.width/2-w/2,window.innerWidth-w-8));var top=r.top-h-9;if(top<8)top=r.bottom+9;tip.style.left=left+'px';tip.style.top=top+'px';tip.style.opacity='1';}
+  function hide(){tip.style.opacity='0';tip.style.display='none';}
+  function tgt(e){return (e.target&&e.target.closest)?e.target.closest('.def'):null;}
+  document.addEventListener('mouseover',function(e){var t=tgt(e);if(t)show(t);});
+  document.addEventListener('mouseout',function(e){if(tgt(e))hide();});
+  document.addEventListener('click',function(e){var t=tgt(e);if(t){e.preventDefault();show(t);}else hide();});
+  document.addEventListener('scroll',hide,true);
+})();
+</script>
 </body>
 </html>

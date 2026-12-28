@@ -110,7 +110,7 @@
   <em>planned</em> share in the statute, and the agreement route is a conditional ten-year
   deferral, not an escape; both now say so. <b>(4)</b> The German bill also delays 100% renewable
   electricity for data centres from 2027 to 2030 &mdash; confirmed in the bill text, and a larger
-  loosening than the heat clauses we did report. <b>(5)</b> Meta's 165,000 MWh for Odense conflicts
+  loosening than the heat clauses we did report. <b>(5)</b> Meta's 165,000 <span class="def" data-d="Megawatt-hour: the energy used by running one megawatt for one hour, equal to 1,000 kilowatt-hours.">MWh</span> for Odense conflicts
   with its designer's 215,000; both are now shown. <b>(6)</b> Revised after the review: the piece
   called Odense and Stockholm evidence of an &ldquo;absent market&rdquo; and said the German price was
   unpublished &ldquo;not because the commodity is worthless.&rdquo; The evidence on the page supports the
@@ -125,8 +125,8 @@
   85&ndash;90&nbsp;MW heat plant that also does matrix multiplication.</p>
 
   <p>What changed recently is the <em>grade</em> of that heat, not its existence. Air-cooled
-  halls exhaust air at 30&ndash;40&nbsp;degrees, which a district heating network will not take
-  without a heat pump in between. The direct-liquid-cooled racks that AI hardware requires
+  halls exhaust air at 30&ndash;40&nbsp;degrees, which a <span class="def" data-d="A network of insulated pipes carrying hot water from one source to many buildings, instead of each building running its own furnace.">district heating</span> network will not take
+  without a <span class="def" data-d="A device that moves heat from a cooler place to a warmer one, like a fridge run backwards, to raise lukewarm waste heat to a useful temperature. It uses electricity.">heat pump</span> in between. The direct-liquid-cooled racks that AI hardware requires
   return coolant at 55&ndash;65&nbsp;degrees &mdash; already hot enough for a modern heat
   network. The architecture AI forced on the industry is the architecture that makes its waste
   heat sellable.</p>
@@ -250,7 +250,7 @@
   <p>Microsoft extended the useful life of its server and network equipment from
   <strong>four years to six</strong> beginning in its 2023 financial year, worth about
   <strong>$3.7bn</strong> of operating income that year.<sup id="r3"><a href="#s3">3</a></sup>
-  Alphabet did the same thing in January 2023, expecting to cut depreciation by about
+  Alphabet did the same thing in January 2023, expecting to cut <span class="def" data-d="Spreading the cost of equipment over its useful life in the accounts. A $100 server expected to last 5 years is counted as $20 of cost a year.">depreciation</span> by about
   <strong>$3.4bn</strong> and eventually reporting <strong>$3.9bn</strong>.<sup id="r4"><a href="#s4">4</a></sup></p>
 
   <p>Those disclosures are the closest thing that exists to a schedule for the world's future
@@ -330,7 +330,7 @@
   average site water-use effectiveness staying <strong>just over 0.36 litres per
   kilowatt-hour</strong> through that year.<sup id="r7"><a href="#s7">7</a></sup></p>
   <p>But water is not a waste stream you can sell. It is a <strong>priced liability</strong>,
-  and the industry is designing it out: closed-loop cooling with dry coolers drives on-site
+  and the industry is designing it out: <span class="def" data-d="Cooling where the same water circulates in sealed pipes instead of evaporating, so almost none is used up.">closed-loop cooling</span> with dry coolers drives on-site
   consumption toward zero. Water use therefore scales with the share of the fleet still on open
   evaporative towers &mdash; a share that is falling &mdash; not with installed compute. The
   genuinely interesting object here is the inverse of the premise: treated municipal waste water
@@ -351,7 +351,7 @@
   heat were valuable, the pipes would get poured where pipes are possible.</p>
 
   <p>There is also a specific document worth asking for. Any German data centre relying on a
-  heat-offtake agreement to satisfy its reuse obligation is holding a contract that states a
+  <span class="def" data-d="A contract where a buyer, often a town&#x27;s heating network, agrees to take a data centre&#x27;s waste heat at a stated price.">heat-offtake agreement</span> to satisfy its reuse obligation is holding a contract that states a
   heat price. A municipality is a public body. Someone will eventually publish one of those
   numbers, and when they do, the first real price outside Stockholm will exist.</p>
 
@@ -434,5 +434,18 @@
 </div>
 <script src="capture.js"></script>
 <script src="/learn/share-box.js" defer></script>
+<!-- hover/tap-to-define -->
+<script>
+(function(){
+  var tip=document.getElementById('dtip')||(function(){var d=document.createElement('div');d.id='dtip';document.body.appendChild(d);return d;})();
+  function show(el){var t=el.getAttribute('data-d');if(!t)return;tip.textContent=t;tip.style.display='block';var r=el.getBoundingClientRect();var w=tip.offsetWidth,h=tip.offsetHeight;var left=Math.max(8,Math.min(r.left+r.width/2-w/2,window.innerWidth-w-8));var top=r.top-h-9;if(top<8)top=r.bottom+9;tip.style.left=left+'px';tip.style.top=top+'px';tip.style.opacity='1';}
+  function hide(){tip.style.opacity='0';tip.style.display='none';}
+  function tgt(e){return (e.target&&e.target.closest)?e.target.closest('.def'):null;}
+  document.addEventListener('mouseover',function(e){var t=tgt(e);if(t)show(t);});
+  document.addEventListener('mouseout',function(e){if(tgt(e))hide();});
+  document.addEventListener('click',function(e){var t=tgt(e);if(t){e.preventDefault();show(t);}else hide();});
+  document.addEventListener('scroll',hide,true);
+})();
+</script>
 </body>
 </html>

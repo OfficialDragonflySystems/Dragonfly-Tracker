@@ -64,6 +64,8 @@
 
   footer{text-align:center;padding:32px 24px;color:var(--muted);font-size:12px;border-top:1px solid var(--border);margin-top:60px;}
   footer a{color:var(--lime);}
+  .def{border-bottom:1px dashed var(--accent);cursor:help;color:#cfeee7;}
+  #dtip{position:fixed;z-index:99999;max-width:300px;background:#0a1a16;color:#d7f5ee;border:1px solid rgba(94,234,212,.4);border-radius:9px;padding:10px 13px;font-size:12.5px;line-height:1.55;box-shadow:0 8px 26px rgba(0,0,0,.6);pointer-events:none;opacity:0;transition:opacity .14s;display:none;text-align:left;}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TED3ERB140"></script>
@@ -96,12 +98,12 @@
     <p>The cleanest catalysts have all four of these properties: they're <em>datable</em> (you can point to a calendar day), <em>verifiable</em> (you can cite a primary-source document), <em>material</em> (they actually change something about the company's economics), and <em>discrete</em> (they happen on one day, not gradually). Some common examples:</p>
 
     <ul>
-      <li><strong>FDA approval / rejection</strong> &mdash; a biotech with a single drug in trials. The approval or rejection arrives on a specific day, is published by the FDA itself, and either creates or destroys the company's revenue. About as catalyst-shaped as catalysts get.</li>
+      <li><strong><span class="def" data-d="The US Food and Drug Administration, which approves drugs and medical devices for sale.">FDA</span> approval / rejection</strong> &mdash; a biotech with a single drug in trials. The approval or rejection arrives on a specific day, is published by the FDA itself, and either creates or destroys the company's revenue. About as catalyst-shaped as catalysts get.</li>
       <li><strong>Government contract award</strong> &mdash; a defense or infrastructure company wins a multi-year contract. SEC 8-K filing required within 4 business days. The contract is the revenue.</li>
       <li><strong>Insider buying cluster</strong> &mdash; multiple executives at the same company buying shares with their own money within a tight window. SEC Form 4 filings; public within 2 days. Insiders sell for many reasons (taxes, diversification, lifestyle); they only BUY for one.</li>
-      <li><strong>Mineral resource estimate</strong> &mdash; a mining company publishing 43-101 / JORC drill results. The results either confirm the deposit's economics or kill them. Filed with the relevant securities regulator.</li>
+      <li><strong>Mineral resource estimate</strong> &mdash; a mining company publishing 43-101 / <span class="def" data-d="Australia&#x27;s code for reporting mineral deposits. It sets rules for how confidently a company may describe how much ore is in the ground.">JORC</span> drill results. The results either confirm the deposit's economics or kill them. Filed with the relevant securities regulator.</li>
       <li><strong>Regulatory milestone</strong> &mdash; a permit issued, a court ruling published, a sanction lifted or imposed. Specific, datable, sourceable.</li>
-      <li><strong>Capacity online</strong> &mdash; a new factory, refinery, mine, or fab starts producing. Revenue inflection on a known date.</li>
+      <li><strong>Capacity online</strong> &mdash; a new factory, <span class="def" data-d="A plant that turns crude oil into fuels such as petrol, diesel and jet fuel.">refinery</span>, mine, or fab starts producing. Revenue inflection on a known date.</li>
     </ul>
 
     <div class="callout">
@@ -116,7 +118,7 @@
       <li><strong>Analyst upgrades / downgrades</strong> &mdash; opinions, not data. The analyst is reading the same SEC filings you can read. Move the stock for a day; don't change the underlying economics.</li>
       <li><strong>Earnings beat / miss vs estimates</strong> &mdash; partial catalyst. The number itself is real, but "beat by 2 cents" is a financial-media frame more than a thesis input. Watch the guidance update and the segment-level breakdown instead.</li>
       <li><strong>Sector rotation</strong> &mdash; capital flowing into or out of a sector for reasons that have nothing to do with any specific company. A rising tide; informative about the macro, not predictive about individual names.</li>
-      <li><strong>"Stock down on no news"</strong> &mdash; almost always means someone with a large position needed to sell and the order book was thin. Not a catalyst, just liquidity.</li>
+      <li><strong>"Stock down on no news"</strong> &mdash; almost always means someone with a large position needed to sell and the order book was thin. Not a catalyst, just <span class="def" data-d="How easily you can buy or sell without moving the price. A liquid market has many buyers and sellers at all times.">liquidity</span>.</li>
       <li><strong>Twitter chatter / Reddit momentum</strong> &mdash; sometimes precedes a real move, sometimes doesn't. By itself it's a feedback loop, not a primary signal.</li>
     </ul>
 
@@ -131,7 +133,7 @@
     <div class="example">
       <span class="tag">Worked example &middot; CCJ 2020</span>
       <p>Cameco (CCJ) in September 2020. <em>Single catalysts</em> available: a uranium spot price uptick, a government uranium-strategic-reserve announcement, multiple country net-zero commitments mentioning nuclear. Any one of them would have been ambiguous noise.</p>
-      <p>The <em>convergence</em>: all three landed within a few weeks, plus insider buying at the company, plus a major utility signing a long-term offtake agreement. Five independent signals all reinforcing one thesis (structural uranium shortage colliding with renewed nuclear demand). The stock subsequently moved from ~$10 to ~$50 over the next 3 years.</p>
+      <p>The <em>convergence</em>: all three landed within a few weeks, plus insider buying at the company, plus a major utility signing a long-term <span class="def" data-d="A contract where a buyer agrees in advance to purchase a mine&#x27;s or plant&#x27;s future output. It helps the project get financed.">offtake</span> agreement. Five independent signals all reinforcing one thesis (structural uranium shortage colliding with renewed nuclear demand). The stock subsequently moved from ~$10 to ~$50 over the next 3 years.</p>
       <p><em>Written with hindsight, 11 November 2026:</em> we did not record these signals at the time, so this is an illustration of the pattern, not an entry in our track record, and the price move is not a result we claim.</p>
       <p>The point isn't that Dragonfly is clairvoyant &mdash; it's that you don't need to be. You need a system that <em>notices the convergence</em> while it's happening and routes you to the underlying documents.</p>
     </div>
@@ -146,7 +148,7 @@
   <div class="next">
     <span class="tag">Next concept</span>
     <h3>How market regimes work</h3>
-    <p>A catalyst that would launch a stock in a TRENDING regime can be completely absorbed by a CHOPPY one. The same news, the same data, two different outcomes. Why? That's regime mechanics.</p>
+    <p>A catalyst that would launch a stock in a TRENDING <span class="def" data-d="Our word for the market&#x27;s current mood (trending, choppy or crisis), judged mainly from volatility. Different moods reward different approaches.">regime</span> can be completely absorbed by a CHOPPY one. The same news, the same data, two different outcomes. Why? That's regime mechanics.</p>
     <a href="regimes.html">Read &rarr;</a>
   </div>
 </div>
@@ -159,5 +161,18 @@
 <script src="share.js"></script>
 <script src="capture.js"></script>
 <script src="/learn/share-box.js" defer></script>
+<!-- hover/tap-to-define -->
+<script>
+(function(){
+  var tip=document.getElementById('dtip')||(function(){var d=document.createElement('div');d.id='dtip';document.body.appendChild(d);return d;})();
+  function show(el){var t=el.getAttribute('data-d');if(!t)return;tip.textContent=t;tip.style.display='block';var r=el.getBoundingClientRect();var w=tip.offsetWidth,h=tip.offsetHeight;var left=Math.max(8,Math.min(r.left+r.width/2-w/2,window.innerWidth-w-8));var top=r.top-h-9;if(top<8)top=r.bottom+9;tip.style.left=left+'px';tip.style.top=top+'px';tip.style.opacity='1';}
+  function hide(){tip.style.opacity='0';tip.style.display='none';}
+  function tgt(e){return (e.target&&e.target.closest)?e.target.closest('.def'):null;}
+  document.addEventListener('mouseover',function(e){var t=tgt(e);if(t)show(t);});
+  document.addEventListener('mouseout',function(e){if(tgt(e))hide();});
+  document.addEventListener('click',function(e){var t=tgt(e);if(t){e.preventDefault();show(t);}else hide();});
+  document.addEventListener('scroll',hide,true);
+})();
+</script>
 </body>
 </html>

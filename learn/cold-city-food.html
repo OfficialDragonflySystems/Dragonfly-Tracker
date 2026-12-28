@@ -106,7 +106,7 @@
     common way a solutions piece goes wrong.
   </div>
 
-  <p>This piece is about the second problem. The first one needs land trusts, lease-to-own,
+  <p>This piece is about the second problem. The first one needs <span class="def" data-d="An organisation that owns farmland and leases it to farmers, so they can farm without first having to buy the land.">land trusts</span>, <span class="def" data-d="An arrangement where rent payments count toward buying the property later.">lease-to-own</span>,
   incubator farms and estate structures that let a young farmer take over the cash flow years
   before the deed &mdash; and that is a subject of its own.</p>
 
@@ -119,7 +119,7 @@
   <div class="tw">
   <table>
     <tr><th>Company</th><th>Raised / peak</th><th>Outcome</th></tr>
-    <tr><td>Plenty Unlimited</td><td>nearly <b>$1bn</b> raised</td><td>Chapter 11, March 2025<sup><a href="#s2">2</a></sup></td></tr>
+    <tr><td>Plenty Unlimited</td><td>nearly <b>$1bn</b> raised</td><td><span class="def" data-d="US bankruptcy protection that lets a company keep operating while it reorganizes or sells off its debts and assets.">Chapter 11</span>, March 2025<sup><a href="#s2">2</a></sup></td></tr>
     <tr><td>Bowery Farming</td><td>$700M raised, $2.3bn peak valuation</td><td>halted operations late 2024, assets liquidated<sup><a href="#s3">3</a></sup></td></tr>
     <tr><td>AeroFarms</td><td>&mdash;</td><td>Chapter 11, June 2023 (D. Del.); scheduled liabilities $82.9M</td></tr>
     <tr><td>AppHarvest</td><td>&mdash;</td><td>Chapter 11, July 2023 (S.D. Tex.); total liabilities $341M at Q1 2023, including about $191M of funded secured debt</td></tr>
@@ -127,7 +127,7 @@
   </table>
   </div>
 
-  <p>The failure mode is the same every time, and it is not bad luck. A vertical farm replaces
+  <p>The failure mode is the same every time, and it is not bad luck. A <span class="def" data-d="Growing crops indoors in stacked layers under LED lights, with no soil or sunlight.">vertical farm</span> replaces
   two free inputs &mdash; sunlight and rain &mdash; with two expensive ones: electricity and
   engineering. That trade only works if the crop is worth enough per kilogram to pay the
   difference. Most food is not.</p>
@@ -348,5 +348,18 @@
 <footer>&#9671; Dragonfly Lens &middot; <a href="/learn/">all explainers</a></footer>
 <script src="capture.js"></script>
 <script src="/learn/share-box.js" defer></script>
+<!-- hover/tap-to-define -->
+<script>
+(function(){
+  var tip=document.getElementById('dtip')||(function(){var d=document.createElement('div');d.id='dtip';document.body.appendChild(d);return d;})();
+  function show(el){var t=el.getAttribute('data-d');if(!t)return;tip.textContent=t;tip.style.display='block';var r=el.getBoundingClientRect();var w=tip.offsetWidth,h=tip.offsetHeight;var left=Math.max(8,Math.min(r.left+r.width/2-w/2,window.innerWidth-w-8));var top=r.top-h-9;if(top<8)top=r.bottom+9;tip.style.left=left+'px';tip.style.top=top+'px';tip.style.opacity='1';}
+  function hide(){tip.style.opacity='0';tip.style.display='none';}
+  function tgt(e){return (e.target&&e.target.closest)?e.target.closest('.def'):null;}
+  document.addEventListener('mouseover',function(e){var t=tgt(e);if(t)show(t);});
+  document.addEventListener('mouseout',function(e){if(tgt(e))hide();});
+  document.addEventListener('click',function(e){var t=tgt(e);if(t){e.preventDefault();show(t);}else hide();});
+  document.addEventListener('scroll',hide,true);
+})();
+</script>
 </body>
 </html>

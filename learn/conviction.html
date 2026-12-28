@@ -83,6 +83,8 @@
 
   footer{text-align:center;padding:32px 24px;color:var(--muted);font-size:12px;border-top:1px solid var(--border);margin-top:60px;}
   footer a{color:var(--lime);}
+  .def{border-bottom:1px dashed var(--accent);cursor:help;color:#cfeee7;}
+  #dtip{position:fixed;z-index:99999;max-width:300px;background:#0a1a16;color:#d7f5ee;border:1px solid rgba(94,234,212,.4);border-radius:9px;padding:10px 13px;font-size:12.5px;line-height:1.55;box-shadow:0 8px 26px rgba(0,0,0,.6);pointer-events:none;opacity:0;transition:opacity .14s;display:none;text-align:left;}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TED3ERB140"></script>
@@ -119,7 +121,7 @@
         <div class="ct-code">C1</div>
         <div>
           <div class="ct-name">Structural tailwind durability</div>
-          <div class="ct-desc">Is there a 5+ year structural tailwind behind this thesis (electrification, AI capex, energy transition, reshoring)? Single-product / single-event theses score low; multi-decade megatrend theses score high.</div>
+          <div class="ct-desc">Is there a 5+ year structural tailwind behind this thesis (electrification, AI <span class="def" data-d="Capital expenditure: money spent building long-lived things such as factories, data centres or equipment. It is spent now in the hope of earnings later.">capex</span>, energy transition, reshoring)? Single-product / single-event theses score low; multi-decade megatrend theses score high.</div>
         </div>
         <div class="ct-weight">24 max</div>
       </div>
@@ -127,14 +129,14 @@
         <div class="ct-code">C2</div>
         <div>
           <div class="ct-name">Primitive vs point-solution</div>
-          <div class="ct-desc">Is this company a foundational primitive (a platform, picks-and-shovels supplier, enabling layer whose TAM widens as the ecosystem grows) or a narrow point solution (one product, one use case)?</div>
+          <div class="ct-desc">Is this company a foundational primitive (a platform, <span class="def" data-d="The suppliers and infrastructure that profit no matter which headline company wins. In a gold rush, sell shovels.">picks-and-shovels</span> supplier, enabling layer whose <span class="def" data-d="Total addressable market: the most revenue a product could earn if it won every possible customer. A ceiling, not a forecast.">TAM</span> widens as the ecosystem grows) or a narrow point solution (one product, one use case)?</div>
         </div>
         <div class="ct-weight">16 max</div>
       </div>
       <div class="ct-row">
         <div class="ct-code">C3</div>
         <div>
-          <div class="ct-name">Operating leverage</div>
+          <div class="ct-name"><span class="def" data-d="How much each extra dollar of revenue adds to profit. Businesses with high fixed costs see profits jump once sales cover those costs.">Operating leverage</span></div>
           <div class="ct-desc">How much does each additional dollar of revenue drop straight to profit? High-fixed-cost businesses (semis, software, mining) get most of new revenue to the bottom line; low-leverage businesses (retail, services) don't.</div>
         </div>
         <div class="ct-weight">14 max</div>
@@ -159,7 +161,7 @@
         <div class="ct-code">C6</div>
         <div>
           <div class="ct-name">Smart-money positioning</div>
-          <div class="ct-desc">Are institutions (13F filers, top hedge funds, sovereign wealth) accumulating or distributing? Net institutional flows over the last few quarters; quality of the holders, not just the count.</div>
+          <div class="ct-desc">Are institutions (<span class="def" data-d="Large US investment managers must report their stock holdings each quarter on SEC Form 13F, so anyone can see what they own.">13F</span> filers, top <span class="def" data-d="A private investment fund for wealthy and institutional investors that can bet on prices rising or falling.">hedge funds</span>, sovereign wealth) accumulating or distributing? Net institutional flows over the last few quarters; quality of the holders, not just the count.</div>
         </div>
         <div class="ct-weight">10 max</div>
       </div>
@@ -282,5 +284,18 @@ final  = min(base, cap)
 <script src="share.js"></script>
 <script src="capture.js"></script>
 <script src="/learn/share-box.js" defer></script>
+<!-- hover/tap-to-define -->
+<script>
+(function(){
+  var tip=document.getElementById('dtip')||(function(){var d=document.createElement('div');d.id='dtip';document.body.appendChild(d);return d;})();
+  function show(el){var t=el.getAttribute('data-d');if(!t)return;tip.textContent=t;tip.style.display='block';var r=el.getBoundingClientRect();var w=tip.offsetWidth,h=tip.offsetHeight;var left=Math.max(8,Math.min(r.left+r.width/2-w/2,window.innerWidth-w-8));var top=r.top-h-9;if(top<8)top=r.bottom+9;tip.style.left=left+'px';tip.style.top=top+'px';tip.style.opacity='1';}
+  function hide(){tip.style.opacity='0';tip.style.display='none';}
+  function tgt(e){return (e.target&&e.target.closest)?e.target.closest('.def'):null;}
+  document.addEventListener('mouseover',function(e){var t=tgt(e);if(t)show(t);});
+  document.addEventListener('mouseout',function(e){if(tgt(e))hide();});
+  document.addEventListener('click',function(e){var t=tgt(e);if(t){e.preventDefault();show(t);}else hide();});
+  document.addEventListener('scroll',hide,true);
+})();
+</script>
 </body>
 </html>

@@ -54,6 +54,8 @@
   .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;}
   .disc{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);margin-top:46px;padding-top:18px;}
   footer{text-align:center;padding:26px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);}
+  .def{border-bottom:1px dashed var(--accent);cursor:help;color:#cfeee7;}
+  #dtip{position:fixed;z-index:99999;max-width:300px;background:#0a1a16;color:#d7f5ee;border:1px solid rgba(94,234,212,.4);border-radius:9px;padding:10px 13px;font-size:12.5px;line-height:1.55;box-shadow:0 8px 26px rgba(0,0,0,.6);pointer-events:none;opacity:0;transition:opacity .14s;display:none;text-align:left;}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TED3ERB140"></script>
 <script>
@@ -78,7 +80,7 @@
   <div class="box tldr">
     <h3 style="margin-top:0;">The short version</h3>
     <ul style="margin-bottom:2px;">
-      <li><b>The strategy never worked.</b> On corrupt data it looked strong. On clean data the same code produces a <i>negative</i> expectation. We had been trading it on paper and wondering why live results disappointed. Live was right; the backtest was lying.</li>
+      <li><b>The strategy never worked.</b> On corrupt data it looked strong. On clean data the same code produces a <i>negative</i> expectation. We had been trading it on paper and wondering why live results disappointed. Live was right; the <span class="def" data-d="Testing a trading rule on past prices to see how it would have done. Useful, but easy to fool yourself with, and not the same as real trading.">backtest</span> was lying.</li>
       <li><b>The defect was two versions of the same history, interleaved.</b> Not a wrong price, not a missing day &mdash; two internally-consistent price series about <b>2.4% apart</b>, mixed together within single sessions. On the contract we checked, <b>42% of bars came from one version and 29% from the other</b>, and <b>92 of 105 trading days contained both.</b></li>
       <li><b>Four separate conclusions died.</b> The strategy edge, the benchmark we measured it against, a finding we had downgraded, and the size of the one effect we still believe in &mdash; that last one was <b>inflated 2.3x.</b></li>
       <li><b>Every guard passed it,</b> because a mixed series is not broken in any way a guard looks for: not discontinuous, not out of range, not stale, no gaps. Each bar is genuine. The file is only wrong <i>relative to itself.</i></li>
@@ -96,7 +98,7 @@
   <p>That is exactly what happened to our price data, and futures markets make it unusually easy to do.</p>
 
   <h3>Why futures data needs a &ldquo;floor&rdquo; at all</h3>
-  <p>A futures contract expires. The one everybody trades today is replaced by next quarter&rsquo;s, and the two trade at slightly different prices for perfectly ordinary reasons &mdash; storage, financing, time. So a chart of &ldquo;the price of the S&amp;P 500 future&rdquo; going back ten years is not one contract. It is dozens, stitched together.</p>
+  <p>A futures contract expires. The one everybody trades today is replaced by next quarter&rsquo;s, and the two trade at slightly different prices for perfectly ordinary reasons &mdash; storage, financing, time. So a chart of &ldquo;the price of the <span class="def" data-d="An index of about 500 of the largest US companies, widely used as a stand-in for the US stock market.">S&amp;P 500</span> future&rdquo; going back ten years is not one contract. It is dozens, stitched together.</p>
   <p>To stitch them without fake jumps at every changeover, data providers <b>back-adjust</b>: they shift all the older prices by whatever the gap was, so the seam disappears. It works well. But it means <b>the historical prices in your file are not the prices anyone ever traded at</b> &mdash; they have been shifted to make the line continuous. That is fine, and it is standard, as long as the <i>whole file</i> is shifted the same way.</p>
   <p>Adjust the same history twice, at different times, with different contract gaps, and you get two versions of the past that are each internally perfect and about 2.4% apart. Put both in one table and you have the doorstep.</p>
 
@@ -200,10 +202,10 @@
   <h2>Update, 15 October 2026: it kept happening</h2>
   <p>Since we wrote this, we have found the same kind of error again in our internal research systems, several times. These are among the many systems we run to test ideas, none of their conclusions was ever published as a subscriber signal, and none of them was caught by a check that looked only at the file itself.</p>
   <p><b>A wrong multiplier.</b> A Micro Bitcoin contract was valued 50 times too high in our testing code. Our forward tracker showed a loss of $113,913 on it. The real loss was about $2,400.</p>
-  <p><b>A tracker reading frozen data.</b> Our forward test, the one meant to be immune to overfitting, was reading a file that had stopped updating. More than half its open trades could never close, and the scoreboard showed them as pending evidence.</p>
+  <p><b>A tracker reading frozen data.</b> Our forward test, the one meant to be immune to <span class="def" data-d="Tuning a model so closely to past data that it captures noise instead of a real pattern. It looks great on history and fails going forward.">overfitting</span>, was reading a file that had stopped updating. More than half its open trades could never close, and the scoreboard showed them as pending evidence.</p>
   <p><b>A stale luck correction.</b> When you try thousands of variations, the best one looks good by chance, so you raise the bar. Ours assumed 26,781 attempts. The real number was 10,428. Fixing that, and the way markets were pooled, moved the bar from 1.18 to 0.82.</p>
   <p><b>A one-hour clock shift.</b> From 27 May, one source began labelling its timestamps in Central time instead of Eastern. Every calculation that depends on the time of day was an hour off until we compared against the exchange&rsquo;s own session clock.</p>
-  <p><b>An inverted result.</b> A well-documented effect came out with a Sharpe ratio of minus 1.4 on its first run. That is not a null result, it is a bug. 95.6 percent of our monthly returns were not returns at all, but the price gap between one contract month and the next.</p>
+  <p><b>An inverted result.</b> A well-documented effect came out with a <span class="def" data-d="A score for return per unit of risk: how much you earned for how much the value swung around. Higher is better; very high values often mean something is wrong.">Sharpe ratio</span> of minus 1.4 on its first run. That is not a null result, it is a bug. 95.6 percent of our monthly returns were not returns at all, but the price gap between one contract month and the next.</p>
   <p>Each one passed every check that looked only at the data on its own terms, and each one was found by comparing against something outside it. That is the whole lesson of this piece, and it keeps being true.</p>
   <p>A note for anyone using AI to build or test a strategy: an AI can produce a convincing backtest in minutes. It does nothing to make one true. The checks above do not get cheaper.</p>
 
@@ -220,5 +222,18 @@
 <script src="share.js"></script>
 <script src="capture.js"></script>
 <script src="/learn/share-box.js" defer></script>
+<!-- hover/tap-to-define -->
+<script>
+(function(){
+  var tip=document.getElementById('dtip')||(function(){var d=document.createElement('div');d.id='dtip';document.body.appendChild(d);return d;})();
+  function show(el){var t=el.getAttribute('data-d');if(!t)return;tip.textContent=t;tip.style.display='block';var r=el.getBoundingClientRect();var w=tip.offsetWidth,h=tip.offsetHeight;var left=Math.max(8,Math.min(r.left+r.width/2-w/2,window.innerWidth-w-8));var top=r.top-h-9;if(top<8)top=r.bottom+9;tip.style.left=left+'px';tip.style.top=top+'px';tip.style.opacity='1';}
+  function hide(){tip.style.opacity='0';tip.style.display='none';}
+  function tgt(e){return (e.target&&e.target.closest)?e.target.closest('.def'):null;}
+  document.addEventListener('mouseover',function(e){var t=tgt(e);if(t)show(t);});
+  document.addEventListener('mouseout',function(e){if(tgt(e))hide();});
+  document.addEventListener('click',function(e){var t=tgt(e);if(t){e.preventDefault();show(t);}else hide();});
+  document.addEventListener('scroll',hide,true);
+})();
+</script>
 </body>
 </html>

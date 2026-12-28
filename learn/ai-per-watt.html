@@ -83,6 +83,8 @@
   .rule{border:1px solid var(--border);border-left:4px solid var(--lime);background:rgba(74,222,128,.05);border-radius:0 10px 10px 0;padding:14px 18px;margin:20px 0;}
   .rule .rh{color:var(--lime);font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:11px;margin-bottom:6px;}
   .rule p{margin:7px 0;font-size:14px;color:var(--muted);} .rule b{color:var(--text);}
+  .def{border-bottom:1px dashed var(--accent);cursor:help;color:#cfeee7;}
+  #dtip{position:fixed;z-index:99999;max-width:300px;background:#0a1a16;color:#d7f5ee;border:1px solid rgba(94,234,212,.4);border-radius:9px;padding:10px 13px;font-size:12.5px;line-height:1.55;box-shadow:0 8px 26px rgba(0,0,0,.6);pointer-events:none;opacity:0;transition:opacity .14s;display:none;text-align:left;}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TED3ERB140"></script>
@@ -116,7 +118,7 @@
 
     <p>Think of it like this: <em>you can buy a fleet of supercars overnight, but you can't build the highways and gas stations overnight.</em> Right now the AI industry has a garage full of supercars and is discovering there's nowhere to drive them.</p>
 
-    <p>How real is this? In 2024, <strong>Microsoft signed a 20-year deal to restart a mothballed reactor at Three Mile Island</strong> &mdash; the site of America's worst nuclear accident &mdash; to help power its data centers. An 835-megawatt reactor, shut down since 2019, is being brought back from the dead specifically to feed AI. When the most valuable companies on Earth are reviving nuclear plants for compute, the bottleneck isn't a forecast. It's already here. The smartest people in the industry already know: <strong>the bottleneck isn't intelligence. It's watts.</strong></p>
+    <p>How real is this? In 2024, <strong>Microsoft signed a 20-year deal to restart a mothballed reactor at Three Mile Island</strong> &mdash; the site of America's worst nuclear accident &mdash; to help power its data centers. An 835-<span class="def" data-d="A million watts. A large AI data centre can draw hundreds of megawatts, roughly the power used by a small city.">megawatt</span> reactor, shut down since 2019, is being brought back from the dead specifically to feed AI. When the most valuable companies on Earth are reviving nuclear plants for compute, the bottleneck isn't a forecast. It's already here. The smartest people in the industry already know: <strong>the bottleneck isn't intelligence. It's watts.</strong></p>
 
     <h2>The metric: intelligence per watt</h2>
 
@@ -126,7 +128,7 @@
 
     <p>Notice we said <em>useful</em> intelligence, not raw output. A system that spits out a flood of mediocre answers cheaply isn't winning. The clean way to measure "useful" is to let the market do it: <strong>revenue per unit of power.</strong> If people pay for it, it was useful.</p>
 
-  <div class="upd"><b>Correction, 21 September 2026.</b> This page said the cost fell from $60 to $0.06 <del>per million <b>words</b></del> &rarr; <ins>per million <b>tokens</b></ins>. The a16z source measures tokens; a token is roughly three-quarters of a word, so the unit was simply wrong. We have also added what the source actually holds fixed (an MMLU score of 42, GPT-3 in Nov 2021 to Llama 3.2 3B in Nov 2024), and tempered the claim that the price curve <em>is</em> the efficiency curve &mdash; most of that thousand-fold came from a much smaller model reaching the same score and from margin compression, not from tokens-per-watt improving a thousand-fold. Found in an outside review of our published pages. <a href="corrections.html">Corrections log &rarr;</a></div>
+  <div class="upd"><b>Correction, 21 September 2026.</b> This page said the cost fell from $60 to $0.06 <del>per million <b>words</b></del> &rarr; <ins>per million <b>tokens</b></ins>. The a16z source measures tokens; a token is roughly three-quarters of a word, so the unit was simply wrong. We have also added what the source actually holds fixed (an <span class="def" data-d="A widely used test for AI models: thousands of multiple-choice questions across 57 school and professional subjects.">MMLU</span> score of 42, GPT-3 in Nov 2021 to Llama 3.2 3B in Nov 2024), and tempered the claim that the price curve <em>is</em> the efficiency curve &mdash; most of that thousand-fold came from a much smaller model reaching the same score and from margin compression, not from tokens-per-watt improving a thousand-fold. Found in an outside review of our published pages. <a href="corrections.html">Corrections log &rarr;</a></div>
 
     <h2>You can't measure it directly &mdash; but one number gives it away</h2>
 
@@ -139,7 +141,7 @@
 
     <p>The cost to match GPT-3's level dropped from about <strong>$60 to $0.06 per million tokens in three years</strong> &mdash; a thousand-fold collapse, roughly 10x cheaper every year. Precisely: GPT-3 was the only model scoring an MMLU of 42 in November 2021, at $60 per million tokens; by November 2024 the cheapest model reaching the same score was Llama 3.2 3B at $0.06.</p>
 
-    <p><strong>Read that as a proxy, not as a measurement.</strong> The price is the closest public window onto the efficiency curve, and the direction is not in dispute &mdash; but three different things pushed it down, and only one of them is physics. Most of the fall came from <strong>a far smaller model reaching the same score</strong> (Llama 3.2 3B against GPT-3's 175 billion parameters), some from genuine hardware and serving efficiency, and some from <strong>margin compression</strong> as open-weight models commoditised inference. Watts per useful answer improved. They did not improve a thousand-fold. We wrote that the falling price <em>is</em> the efficiency curve until 21 September 2026; it is a contaminated view of it, and the distinction matters because the first version implies you can buy the physics by watching the sticker.</p>
+    <p><strong>Read that as a proxy, not as a measurement.</strong> The price is the closest public window onto the efficiency curve, and the direction is not in dispute &mdash; but three different things pushed it down, and only one of them is physics. Most of the fall came from <strong>a far smaller model reaching the same score</strong> (Llama 3.2 3B against GPT-3's 175 billion parameters), some from genuine hardware and serving efficiency, and some from <strong>margin compression</strong> as open-weight models commoditised <span class="def" data-d="Running an already-trained AI model to answer questions. It happens billions of times a day, so the cost of each answer matters a lot.">inference</span>. Watts per useful answer improved. They did not improve a thousand-fold. We wrote that the falling price <em>is</em> the efficiency curve until 21 September 2026; it is a contaminated view of it, and the distinction matters because the first version implies you can buy the physics by watching the sticker.</p>
 
   <div class="rule">
     <div class="rh">How we use the word &ldquo;bottleneck&rdquo;</div>
@@ -148,14 +150,14 @@
     <p><b>BINDING</b> &mdash; what limits the next megawatt actually energised <i>this year</i>.
     Today that is <b>power delivery</b>: grid transformers averaging about <b>128 weeks</b>
     &mdash; roughly 2.5 years, with four years the tail for the largest custom units &mdash;
-    plus interconnect queues, substations, and the trades who build them. A binding constraint
+    plus interconnect queues, <span class="def" data-d="A facility where electricity is changed between voltage levels and routed onto local lines. The handoff point between the grid and a customer.">substations</span>, and the trades who build them. A binding constraint
     is slow, not rare, and it sets <b>the pace</b> of the buildout.</p>
     <p><b>FRAGILE</b> &mdash; a single point of failure: one supplier, one process, no
-    substitute. <b>EUV lithography</b> (one maker on Earth), EUV photomask inspection,
+    substitute. <b><span class="def" data-d="Extreme ultraviolet lithography: the room-sized machines that print the smallest chip features. One Dutch company, ASML, is the only maker.">EUV</span> <span class="def" data-d="Printing circuit patterns onto silicon with light. Smaller patterns need shorter-wavelength light and far more expensive machines.">lithography</span></b> (one maker on Earth), EUV photomask inspection,
     rare-earth separation. A fragile node is rare, not slow, and it sets <b>the tail risk</b>.
     </p>
     <p><b>CONCENTRATED</b> &mdash; few suppliers, but more than one: advanced substrates,
-    HBM, dielectric fluids, precision reducers. These are usually <i>capacity</i>-constrained,
+    <span class="def" data-d="High-bandwidth memory: memory chips stacked right next to an AI chip to feed it data fast. Only a few companies make it.">HBM</span>, dielectric fluids, precision reducers. These are usually <i>capacity</i>-constrained,
     which puts them closer to binding than to fragile.</p>
     <p><b>We got this wrong inside this very box, on the day we wrote it.</b> The first draft
     defined &ldquo;binding&rdquo; using transformers on <i>four-year</i> lead times &mdash; the
@@ -181,7 +183,7 @@
       <div class="layer bottleneck"><div class="layer-name">Memory + interconnect</div><div class="layer-tag">BOTTLENECK</div><div class="layer-desc">The pipes that feed the chips (high-bandwidth memory, networking). A starved chip burns power doing nothing &mdash; like an engine revving in neutral. Genuinely scarce today.</div></div>
       <div class="layer bottleneck"><div class="layer-name">Power / energy</div><div class="layer-tag">THE CEILING</div><div class="layer-desc">The electricity to run it all. Nuclear, the grid, and the people who build both. The ultimate scaling limit &mdash; and where the most durable money sits.</div></div>
       <div class="layer normal"><div class="layer-name">Cooling / data center</div><div class="layer-tag">tightening</div><div class="layer-desc">Every watt spent on air conditioning is a watt not spent thinking. Efficiency here is pure margin.</div></div>
-      <div class="layer normal"><div class="layer-name">Model software</div><div class="layer-tag">wildcard</div><div class="layer-desc">Algorithmic efficiency &mdash; tokens per FLOP. Where a clever trick can suddenly do far more with less, and reset the whole board overnight (see below).</div></div>
+      <div class="layer normal"><div class="layer-name">Model software</div><div class="layer-tag">wildcard</div><div class="layer-desc">Algorithmic efficiency &mdash; tokens per <span class="def" data-d="One floating-point operation: a single arithmetic step on a computer. Training a large AI model takes trillions of trillions of them.">FLOP</span>. Where a clever trick can suddenly do far more with less, and reset the whole board overnight (see below).</div></div>
       <div class="layer normal"><div class="layer-name">Hyperscaler / integrator</div><div class="layer-tag">full-stack</div><div class="layer-desc">The few giants who own the <em>whole</em> stack &mdash; custom silicon, their own data centers, their own models &mdash; and optimize it end to end for the best system-level tokens-per-watt.</div></div>
     </div>
 
@@ -224,5 +226,18 @@
 <script src="share.js"></script>
 <script src="capture.js"></script>
 <script src="/learn/share-box.js" defer></script>
+<!-- hover/tap-to-define -->
+<script>
+(function(){
+  var tip=document.getElementById('dtip')||(function(){var d=document.createElement('div');d.id='dtip';document.body.appendChild(d);return d;})();
+  function show(el){var t=el.getAttribute('data-d');if(!t)return;tip.textContent=t;tip.style.display='block';var r=el.getBoundingClientRect();var w=tip.offsetWidth,h=tip.offsetHeight;var left=Math.max(8,Math.min(r.left+r.width/2-w/2,window.innerWidth-w-8));var top=r.top-h-9;if(top<8)top=r.bottom+9;tip.style.left=left+'px';tip.style.top=top+'px';tip.style.opacity='1';}
+  function hide(){tip.style.opacity='0';tip.style.display='none';}
+  function tgt(e){return (e.target&&e.target.closest)?e.target.closest('.def'):null;}
+  document.addEventListener('mouseover',function(e){var t=tgt(e);if(t)show(t);});
+  document.addEventListener('mouseout',function(e){if(tgt(e))hide();});
+  document.addEventListener('click',function(e){var t=tgt(e);if(t){e.preventDefault();show(t);}else hide();});
+  document.addEventListener('scroll',hide,true);
+})();
+</script>
 </body>
 </html>

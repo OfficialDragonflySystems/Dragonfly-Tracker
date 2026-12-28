@@ -57,6 +57,8 @@
   .updates .uh{color:var(--accent,#5eead4);font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:11px;margin-bottom:4px;}
   .updates p{margin:5px 0;font-size:13.5px;}
   .updates del{color:#8a97a8;} .updates ins{color:#6ee7a8;text-decoration:none;font-weight:700;}
+  .def{border-bottom:1px dashed var(--accent);cursor:help;color:#cfeee7;}
+  #dtip{position:fixed;z-index:99999;max-width:300px;background:#0a1a16;color:#d7f5ee;border:1px solid rgba(94,234,212,.4);border-radius:9px;padding:10px 13px;font-size:12.5px;line-height:1.55;box-shadow:0 8px 26px rgba(0,0,0,.6);pointer-events:none;opacity:0;transition:opacity .14s;display:none;text-align:left;}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TED3ERB140"></script>
 <script>
@@ -75,7 +77,7 @@
 <div class="wrap">
   <div class="kick">The Lens &middot; Corrections, In Public</div>
   <h1>We Published the Wrong Number. Here Is the Right One.</h1>
-  <p class="lead">Our track record page said <b>+380% average return</b> across 87 positions against <b>+117%</b> for the S&amp;P 500. Recomputed from the live ledger on 11 September 2026, those figures are <b>+343.5%</b> and <b>+109.6%</b>. We were overstating. And that was the <i>smaller</i> of the two problems, because every one of those 87 positions is still open and has been held for an average of <b>5.1 years</b> &mdash; a fact the page never mentioned. This piece is the correction, the arithmetic, and the part that is actually useful to you: the three questions that let you check anybody&rsquo;s track record in about two minutes.</p>
+  <p class="lead">Our track record page said <b>+380% average return</b> across 87 positions against <b>+117%</b> for the <span class="def" data-d="An index of about 500 of the largest US companies, widely used as a stand-in for the US stock market.">S&amp;P 500</span>. Recomputed from the live ledger on 11 September 2026, those figures are <b>+343.5%</b> and <b>+109.6%</b>. We were overstating. And that was the <i>smaller</i> of the two problems, because every one of those 87 positions is still open and has been held for an average of <b>5.1 years</b> &mdash; a fact the page never mentioned. This piece is the correction, the arithmetic, and the part that is actually useful to you: the three questions that let you check anybody&rsquo;s track record in about two minutes.</p>
 <div style="background:#fdecea;border:1px solid #f0c4bf;border-radius:6px;padding:14px 18px;margin:14px 0;font-size:14.5px;line-height:1.65;"><b>Withdrawn, 6 November 2026: every return figure in this piece.</b> On 6 November 2026 an audit found that the table these figures come from was built with entry dates chosen in hindsight, so no figure from it, original or corrected, measures anything we would have done. We have withdrawn the table as a record. The text below is left as it was so the history stays visible; read its numbers as withdrawn. The three questions for checking a track record still apply, and the table failed them. <a href="../track_record.html">What we withdrew and why</a> &middot; <a href="corrections.html">Corrections log</a>.</div>
   <p class="byline">Dragonfly Lens &middot; 11 September 2026 &middot; Figures measured 11 September 2026 from the live 87-thesis ledger. Nothing below is hidden behind a subscription.</p>
 
@@ -84,7 +86,7 @@
     <ul style="margin-bottom:2px;">
       <li><b>Two numbers were wrong.</b> The page showed a June 2026 snapshot as if it were current. Returns had <i>fallen</i> since, so we were overstating: +380% is really +343.5%, and the S&amp;P comparison +117% is really +109.6%. The win rate, 83%, was correct.</li>
       <li><b>The framing was the bigger error.</b> All 87 positions are still open, entries run 2013 to 2024, and the returns are cumulative since entry. A number like that grows every year <i>whether or not we ever have another good idea.</i></li>
-      <li><b>The honest figure is annualised.</b> +343.5% over an average 5.1-year hold is <b>+21.2% a year</b> at the median. The S&amp;P over the same matched windows is <b>+15.0% a year.</b></li>
+      <li><b>The honest figure is annualised.</b> +343.5% over an average 5.1-year hold is <b>+21.2% a year</b> at the <span class="def" data-d="The middle value when everything is lined up from lowest to highest. Half are above it and half below, so a few extreme values do not distort it.">median</span>. The S&amp;P over the same matched windows is <b>+15.0% a year.</b></li>
       <li><b>That is still real outperformance</b> &mdash; about 6 points a year over the index, over five years, with the losses included. It is just a number that survives being checked, which the old one did not.</li>
       <li><b>It also made our actual case better.</b> The thing we want to claim is that our conviction ratings mean something. Annualised, HIGH-conviction positions returned <b>+32.1% a year</b> against MEDIUM at <b>+14.0%</b>. The tiering works on a per-year basis, not just by holding the good ones longer.</li>
       <li><b>We found this ourselves, during a routine audit.</b> Nobody complained. We are publishing it because a track record you only correct when caught is not a track record.</li>
@@ -173,13 +175,13 @@
   <ul>
     <li>The track record page now leads with the <b>annualised</b> figure and states the average holding period beneath it. Cumulative totals are still shown, because they are real &mdash; just no longer alone.</li>
     <li>Every figure now carries <b>the date it was measured</b>, not merely the date the page was published. A stale number presented as current was the mechanical cause of this whole correction.</li>
-    <li>The same treatment has been applied to our Decision Ledger, which had the identical problem.</li>
+    <li>The same treatment has been applied to our <span class="def" data-d="Our public record of how our calls actually aged, winners and losers, so you can judge us on results rather than claims.">Decision Ledger</span>, which had the identical problem.</li>
     <li>The calculation now runs <b>nightly</b> instead of whenever someone remembers. The original script carried a comment saying it would be scheduled &ldquo;later.&rdquo; Later did not arrive for three months.</li>
   </ul>
 
   <p>Changed on 20 September 2026 &mdash; this item appeared under &ldquo;still wrong&rdquo; below until 21 September:</p>
   <ul>
-    <li>The per-position table showed a single portfolio-level S&amp;P figure on <i>every</i> row &mdash; all eleven read &ldquo;+110%&rdquo; &mdash; under a footnote claiming the benchmark was matched to each holding period. It was not. Every row is now computed from dividend-adjusted S&amp;P closes over that position&rsquo;s own window, and the column runs from <b>+51%</b> (OKLO, entered May 2024) to <b>+158%</b> (WPM, entered January 2020). Full entry in the <a href="corrections.html">corrections log</a>.</li>
+    <li>The per-position table showed a single portfolio-level S&amp;P figure on <i>every</i> row &mdash; all eleven read &ldquo;+110%&rdquo; &mdash; under a footnote claiming the benchmark was matched to each holding period. It was not. Every row is now computed from <span class="def" data-d="A cash payment a company makes to its shareholders out of its profits, usually every quarter.">dividend</span>-adjusted S&amp;P closes over that position&rsquo;s own window, and the column runs from <b>+51%</b> (OKLO, entered May 2024) to <b>+158%</b> (WPM, entered January 2020). Full entry in the <a href="corrections.html">corrections log</a>.</li>
   </ul>
 
   <p>Still wrong, and stated here rather than quietly fixed one day:</p>
@@ -201,5 +203,18 @@
 <script src="share.js"></script>
 <script src="capture.js"></script>
 <script src="/learn/share-box.js" defer></script>
+<!-- hover/tap-to-define -->
+<script>
+(function(){
+  var tip=document.getElementById('dtip')||(function(){var d=document.createElement('div');d.id='dtip';document.body.appendChild(d);return d;})();
+  function show(el){var t=el.getAttribute('data-d');if(!t)return;tip.textContent=t;tip.style.display='block';var r=el.getBoundingClientRect();var w=tip.offsetWidth,h=tip.offsetHeight;var left=Math.max(8,Math.min(r.left+r.width/2-w/2,window.innerWidth-w-8));var top=r.top-h-9;if(top<8)top=r.bottom+9;tip.style.left=left+'px';tip.style.top=top+'px';tip.style.opacity='1';}
+  function hide(){tip.style.opacity='0';tip.style.display='none';}
+  function tgt(e){return (e.target&&e.target.closest)?e.target.closest('.def'):null;}
+  document.addEventListener('mouseover',function(e){var t=tgt(e);if(t)show(t);});
+  document.addEventListener('mouseout',function(e){if(tgt(e))hide();});
+  document.addEventListener('click',function(e){var t=tgt(e);if(t){e.preventDefault();show(t);}else hide();});
+  document.addEventListener('scroll',hide,true);
+})();
+</script>
 </body>
 </html>
