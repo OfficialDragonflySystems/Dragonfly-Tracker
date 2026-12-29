@@ -29,6 +29,7 @@ main { max-width: 760px; margin: 0 auto; padding: 40px 32px 56px; }
 .call { border-bottom: 1px solid var(--border); padding: 18px 0; }
 .call h2 { font-size: 18px; font-weight: normal; line-height: 1.5; margin-bottom: 8px; }
 .meta { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; color: var(--muted); line-height: 1.7; }
+.call, .summary { overflow-wrap: anywhere; } /* long URLs in resolution notes overflowed phones (635px on a 390px screen) */
 .tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 2px 8px; border-radius: 3px; margin-right: 8px; border: 1px solid var(--border); }
 .tag.hit { color: var(--green); border-color: var(--green); }
 .tag.miss { color: #a33; border-color: #a33; }

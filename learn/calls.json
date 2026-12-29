@@ -4,13 +4,13 @@
   "human_page": "https://tracker.officialdragonflysystems.com/decision-ledger",
   "summary": {
     "calls": 7,
-    "open": 4,
-    "hits": 3,
+    "open": 3,
+    "hits": 4,
     "misses": 0,
     "void": 0,
-    "brier_ours": 0.238,
-    "brier_baseline": 0.277,
-    "edge_vs_baseline": 0.039,
+    "brier_ours": 0.218,
+    "brier_baseline": 0.33,
+    "edge_vs_baseline": 0.112,
     "note": "Brier score: 0 is perfect, 0.25 is what always saying 50% earns; lower is better. With this few resolved calls the score shows nothing yet."
   },
   "calls": [
@@ -97,9 +97,9 @@
       "resolve_on": "2026-12-08",
       "resolution_source": "Deciding evidence, in this order: (1) a Nasdaq Trader notice (nasdaqtrader.com Equity Trader Alerts) stating that the Night Session operated, or was postponed; (2) Nasdaq's own trade data for the 7 December 2026 trade date showing at least one non-cancelled production execution in an ordinary (non-test) symbol identified as executed on The Nasdaq Stock Market between 9 pm ET Sunday 6 December and 4 am ET Monday 7 December. Rule: YES if either (1) confirms operation or (2) is found. Test, pre-production and user-acceptance traffic (UAT covers all eligible symbols, so symbol identity alone proves nothing), quotations without executions, and executions on other venues or ATSs do not count. A production launch limited to some symbols counts, and so does a delayed opening within that first session. A first production session on any later night is NO. If neither kind of evidence can be obtained by the resolve date, the call is marked unresolved, not NO.",
       "piece_url": "https://officialdragonflysystems.com/learn/before-the-screens.html",
-      "status": "open",
-      "resolution_note": "9 Dec 2026: past the resolve date and still UNRESOLVED under the rule. News reports say the session opened at 9 pm ET on 6 Dec, but the rule counts only a Nasdaq Trader notice that it operated or Nasdaq's own trade data for the 7 Dec trade date. The newest notice we found (Equity Trader Alert 2026-77, 4 Dec) was issued before the launch, and a 7 Dec release on nasdaq.com was third-party commentary, not a Nasdaq notice. We will score it when qualifying evidence appears and leave it unresolved if it does not.",
-      "resolved_on": null,
+      "status": "hit",
+      "resolution_note": "9 Dec 2026: past the resolve date and still UNRESOLVED under the rule. News reports say the session opened at 9 pm ET on 6 Dec, but the rule counts only a Nasdaq Trader notice that it operated or Nasdaq's own trade data for the 7 Dec trade date. The newest notice we found (Equity Trader Alert 2026-77, 4 Dec) was issued before the launch, and a 7 Dec release on nasdaq.com was third-party commentary, not a Nasdaq notice. We will score it when qualifying evidence appears and leave it unresolved if it does not. 28 Dec 2026: resolved as a HIT, 20 days after the resolve date. Qualifying evidence: Nasdaq's own statement that the session operated - Nasdaq Newsroom, 'Nasdaq Explains: What is 23/5 Trading?', dated 6 Dec 2026 9:00 PM EST: 'On Sunday, December 6, 2026, at 9 p.m. ET, Nasdaq expanded trading of U.S. equities to 23 hours a day' (https://www.nasdaq.com/newsroom/nasdaq-explains-what-is-23-5-trading, read 28 Dec 2026). The Equity Trader Alert list through 28 Dec (2026-78 to 2026-80) contains no postponement notice. What we are telling you plainly: our rule named a Nasdaq Trader notice; this is a Nasdaq newsroom statement, also from Nasdaq, saying the session operated. We count it under part (1) of the rule because it is Nasdaq stating operation, and we record the difference here rather than hide it. We did not obtain trade data (part 2). Lesson: we left this open 20 days; we now check every resolve date each week.",
+      "resolved_on": "2026-12-28",
       "baseline_method": "status-quo: the Night Session is not operating today and the claim is that it starts on a specific night (something changes) -> 0.30. What we know that the baseline does not: the date has been announced three times by Nasdaq (17 Aug alert, 24 Sep data notice, 30 Oct alert) and the 23/5 FAQ repeats it; a pre-production phase from 1 Nov and weekend user tests on 6 Nov, 20 Nov and 4 Dec are scheduled (scheduled, not observed by us); the SEC's October notice says 'on or about December 6'. That is why we sit above the baseline; the confirming SEC filing, which must be approved or effective before trading, has not been located by us, which is why we are not higher.",
       "baseline_probability": 0.3,
       "baseline_set_on": "2026-11-09"

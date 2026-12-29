@@ -55,12 +55,8 @@
   .disc{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);margin-top:3em;padding-top:1em;}
   a{color:var(--accent);}
   /* hover-explainers (real, web-only) */
-  .lens-term{border-bottom:1px dotted var(--accent);cursor:help;position:relative;white-space:nowrap;}
-  .lens-term .tip{visibility:hidden;opacity:0;position:absolute;bottom:150%;left:50%;transform:translateX(-50%);
-    width:250px;max-width:70vw;background:#0f1b14;color:var(--ink);border:1px solid var(--line);border-radius:8px;
-    padding:10px 12px;font-size:12.5px;line-height:1.5;z-index:20;transition:opacity .15s;white-space:normal;
-    box-shadow:0 8px 24px rgba(0,0,0,.5);font-weight:400;text-transform:none;letter-spacing:0;}
-  .lens-term:hover .tip{visibility:visible;opacity:1;}
+  .def{border-bottom:1px dashed var(--accent);cursor:help;color:#cfeee7;}
+  #dtip{position:fixed;z-index:99999;max-width:300px;background:#0a1a16;color:#d7f5ee;border:1px solid rgba(94,234,212,.4);border-radius:9px;padding:10px 13px;font-size:12.5px;line-height:1.55;box-shadow:0 8px 26px rgba(0,0,0,.6);pointer-events:none;opacity:0;transition:opacity .14s;display:none;text-align:left;}
   /* drawdown bar */
   .dd{height:6px;background:#3a1f22;border-radius:3px;margin-top:3px;overflow:hidden;}
   .dd>i{display:block;height:6px;background:var(--bad);border-radius:3px;}
@@ -89,17 +85,17 @@
   <div class="kick">Dragonfly Lens &middot; Live Tracker</div>
   <h1>The AI IPO Wave</h1>
   <p class="sub">The biggest cluster of mega-cap listings in history just formed. How they actually stack up &mdash; with candlesticks, the cycle overlay, and what the record shows about timing.</p>
-  <div class="note" id="asof">Figures as of June 2026, with the SpaceX, OpenAI, Anthropic and Cerebras rows corrected 21 September 2026 (see note below). Lockup countdowns + charts update live in your browser. Hover any <span class="lens-term">dotted term<span class="tip">Like this &mdash; hover any dotted term for a plain-English definition and why it matters.</span></span> for a plain-English explanation.</div>
+  <div class="note" id="asof">Figures as of June 2026, with the SpaceX, OpenAI, Anthropic and Cerebras rows corrected 21 September 2026 (see note below). Lockup countdowns + charts update live in your browser. Hover any <span class="def" data-d="Like this — hover any dotted term for a plain-English definition and why it matters.">dotted term</span> for a plain-English explanation.</div>
 
   <h2>How they stack up</h2>
   <div class="upd"><b>Update, 26 December 2026: Anthropic has listed.</b> <a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm" rel="nofollow">Anthropic&rsquo;s final prospectus</a> priced at $83.00 and the shares trade on Nasdaq as ANT since 19 November, so the Anthropic row, the share-holder table and the lock-up card below now use that document. Read the full four-test reading on <a href="ai-ipo-s1.html">What to Read When the S-1 Drops</a>. The scenario ranges further down were set before any Anthropic numbers were public and have <b>not</b> been re-run. OpenAI: still no public prospectus that we know of; we have not re-checked the dates in its row. Conflict note: the AI model that helped us research this page was made by Anthropic. Grok and Perplexity (two other AI models) reviewed this page on 26 December and caught errors we fixed the same day; neither read the whole 94 MB filing, so a full outside check is still pending. Fixed after that review: the lock-up end date (founders and large holders run to about 18 November 2027), the opening price, the OpenAI date, and the stale SpaceX compute figure.</div>
   <div class="upd"><b>Corrections, 21 September 2026.</b> An outside review found four stale or mislabelled cells in the table above, all now fixed. <b>(1)</b> The revenue column was headed <del>&ldquo;Revenue (2025)&rdquo;</del> while Anthropic's cell held <b>~$45B run-rate</b> &mdash; a <b>May 2026</b> figure in a 2025 column, with no caveat. Anthropic's 2025 exit run-rate was about <b>$9B</b>; Sacra put the run-rate near $65B by July 2026. The ~20&times; multiple was computed off the hybrid. <b>(2)</b> SpaceX read <del>&ldquo;Debuts Jun 12 2026&rdquo;</del> &rarr; it <ins>listed</ins> that day and has traded for three months. <b>(3)</b> OpenAI read <del>&ldquo;Q4 target&rdquo;</del>; Sam Altman told Fortune on <b>12 September 2026</b> that a 2026 listing would be &ldquo;ill-advised&rdquo; and said &ldquo;I would say not 2026,&rdquo; with 2027 now the target. <b>(4)</b> Cerebras showed a <del>~$23B</del> valuation, which was the <i>pre-IPO target</i>; it priced at $185 on 14 May 2026, raised $5.5B [added 26 Dec: on the base deal; an 8-K summary reports $6.4B with the underwriters&rsquo; option, and sources differ on whether pricing was 13 or 14 May], and closed day one at $311 for about <ins>$66B</ins>. All four are the same failure: a real number kept past the date it described. <a href="corrections.html">Corrections log &rarr;</a></div>
 
   <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table>
-    <thead><tr><th>Company</th><th>Revenue <small>(basis stated per row)</small></th><th>Profitable?</th><th>Valuation</th><th><span class="lens-term">P/Rev<span class="tip">Price-to-revenue: the company's value divided by a year of sales &mdash; how many years of revenue you're paying up front. Higher = pricier / more speculative.</span></span></th><th>Status</th></tr></thead>
+    <thead><tr><th>Company</th><th>Revenue <small>(basis stated per row)</small></th><th>Profitable?</th><th>Valuation</th><th><span class="def" data-d="Price-to-revenue: the company&#x27;s value divided by a year of sales — how many years of revenue you&#x27;re paying up front. Higher = pricier / more speculative.">P/Rev</span></th><th>Status</th></tr></thead>
     <tbody>
       <tr><td><span class="tk">SpaceX</span> <small>SPCX</small></td><td>~$18.7B <small>(+33%) + ~$26B/yr AI-compute signed in June (out of date: Anthropic&rsquo;s prospectus lists up to $120.5B of SpaceX AI compute into 2029, about $3.1B a month once delivered; Google $920M/mo per June reporting)</small></td><td class="bad">No <small>(only Starlink profitable)</small></td><td>~$1.8T at listing</td><td>~100&times;</td><td><b>Listed 12 Jun 2026</b> &middot; $152.05 on 21 Sep</td></tr>
-      <tr><td><span class="tk">OpenAI</span></td><td>~$25&ndash;30B <span class="lens-term">run-rate<span class="tip">The latest month's sales &times; 12 &mdash; an optimistic annual snapshot that can overstate a fast-moving figure.</span></span></td><td class="bad">No &mdash; loses ~$1.22 per $1</td><td>$850B&ndash;$1T</td><td>~38&times;</td><td>Confidential draft announced 8 Jun 2026; no public prospectus yet &middot; <b>not 2026</b> &mdash; Altman, 12 Sep 2026; 2027 reported as the target</td></tr>
+      <tr><td><span class="tk">OpenAI</span></td><td>~$25&ndash;30B <span class="def" data-d="The latest month&#x27;s sales × 12 — an optimistic annual snapshot that can overstate a fast-moving figure.">run-rate</span></td><td class="bad">No &mdash; loses ~$1.22 per $1</td><td>$850B&ndash;$1T</td><td>~38&times;</td><td>Confidential draft announced 8 Jun 2026; no public prospectus yet &middot; <b>not 2026</b> &mdash; Altman, 12 Sep 2026; 2027 reported as the target</td></tr>
       <tr><td><span class="tk">Anthropic</span> <small>ANT</small></td><td>$33.2B <small>in the nine months to 30 Sep 2026 ($4.6B in all of 2025); run-rate ~$81B at 31 Oct (the company&rsquo;s own metric, not a forecast). Source: prospectus</small></td><td class="bad">No <small>(net loss $104.0B in nine months, of which $94.3B is a non-cash fair-value change on notes)</small></td><td>~$1.10T <small>at the $83 IPO price (ours: price &times; 13.22B shares in the prospectus)</small></td><td>~13.5&times; <small>the October run-rate at the $83 IPO price (ours); roughly 26&times; at the $157 close on 24 Dec (ours, media price)</small></td><td><b>Listed 19 Nov 2026</b> at $83.00 &middot; staged lock-up (see below)</td></tr>
       <tr><td><span class="tk">CoreWeave</span> <small>CRWV</small></td><td>$5.13B <small>(+170%)</small></td><td class="bad">No &mdash; $1.17B loss</td><td>public</td><td>~10&times;</td><td>IPO'd Mar 2025</td></tr>
       <tr><td><span class="tk">Cerebras</span> <small>CBRS</small></td><td>$510M <small>(+76%)</small></td><td class="bad">No &mdash; $76M loss*</td><td>~$66B <small>day-one close; ~$44B at the 21 Sep close of $208.71. ~$23B was the pre-IPO target. A media report has it closing at $105.36 on 4 Dec, about 43% below the $185 IPO price; check a live quote.</small></td><td>~129&times; <small>at day one; ~87&times; now</small></td><td><b>Priced 14 May 2026</b> at $185, raised $5.5B</td></tr>
@@ -142,7 +138,7 @@
     <tbody id="receipts"></tbody>
     <tfoot><tr style="font-weight:700"><td>Average</td><td>&mdash;</td><td>&mdash;</td><td class="bad">&asymp; &minus;74%</td><td>&asymp; 10 months</td></tr></tfoot>
   </table>
-  <div class="note"><b>The average:</b> these gave back <b>~74% from their peak</b> and took <b>~10 months</b> to bottom &mdash; so in this small group the lows came <b>~10&ndash;14 months after listing</b>, after the <span class="lens-term">lockup<span class="tip">A 90&ndash;180-day ban on insiders selling after an IPO. When it lifts, a flood of shares can hit the market and push the price down.</span></span> flood and the first couple of earnings resets. <b>But the legends came back:</b> Amazon survived &minus;96%, Nvidia &minus;90%, Meta &minus;54% &mdash; and became giants. The lesson isn't "these are bad." It's that <b>price paid and timing change the outcome a great deal</b> &mdash; in a handful of famous names. That is a pattern in a few cases, not a rule, and it is not a recommendation.</div>
+  <div class="note"><b>The average:</b> these gave back <b>~74% from their peak</b> and took <b>~10 months</b> to bottom &mdash; so in this small group the lows came <b>~10&ndash;14 months after listing</b>, after the <span class="def" data-d="A 90–180-day ban on insiders selling after an IPO. When it lifts, a flood of shares can hit the market and push the price down.">lockup</span> flood and the first couple of earnings resets. <b>But the legends came back:</b> Amazon survived &minus;96%, Nvidia &minus;90%, Meta &minus;54% &mdash; and became giants. The lesson isn't "these are bad." It's that <b>price paid and timing change the outcome a great deal</b> &mdash; in a handful of famous names. That is a pattern in a few cases, not a rule, and it is not a recommendation.</div>
 
   <h2>The cycle overlay &mdash; when, not just what</h2>
   <p>The biggest disasters didn't crash because of the companies &mdash; they crashed because of <i>when</i> they listed. Snowflake, Coinbase &amp; Rivian all peaked at the <b>late-2021 liquidity top</b>, then cratered through <b>2022's Fed tightening</b> (also a midterm year). Where we sit now rhymes &mdash; and the lockups land into a historically <i>friendlier</i> 2027.</p>
@@ -156,7 +152,7 @@
   <p style="color:var(--muted);font-size:13px">Midterm years average an <b>~18% intra-year drawdown</b> &mdash; the weakest of the 4-year cycle. The pre-election year (2027) is historically the <b>strongest</b> (S&amp;P ~+15% in the year after a midterm) &mdash; and that's exactly when these lockups expire. <span style="color:var(--accent)">Supply (lockups) vs. demand (cycle + index inclusion) plays out over a year.</span> <i>Cycle patterns are tendencies on a small sample, not laws.</i></p>
 
   <h2>How the shares are split &mdash; the overhang</h2>
-  <p>These debuts <span class="lens-term">float<span class="tip">The slice of shares actually available to trade publicly. Insiders hold the rest &mdash; and the bigger that block, the bigger the wave of supply waiting at lockup.</span></span> only a sliver while insiders keep the rest. The bigger the retained stake, the bigger the supply wall when the ~180-day lockup lifts.</p>
+  <p>These debuts <span class="def" data-d="The slice of shares actually available to trade publicly. Insiders hold the rest — and the bigger that block, the bigger the wave of supply waiting at lockup.">float</span> only a sliver while insiders keep the rest. The bigger the retained stake, the bigger the supply wall when the ~180-day lockup lifts.</p>
   <table>
     <thead><tr><th>Name</th><th>Public float</th><th>Insiders can sell</th><th>Who holds the rest</th></tr></thead>
     <tbody>
@@ -256,5 +252,18 @@
   <script src="share.js"></script>
 <script src="capture.js"></script>
 <script src="/learn/share-box.js" defer></script>
+<!-- hover/tap-to-define -->
+<script>
+(function(){
+  var tip=document.getElementById('dtip')||(function(){var d=document.createElement('div');d.id='dtip';document.body.appendChild(d);return d;})();
+  function show(el){var t=el.getAttribute('data-d');if(!t)return;tip.textContent=t;tip.style.display='block';var r=el.getBoundingClientRect();var w=tip.offsetWidth,h=tip.offsetHeight;var left=Math.max(8,Math.min(r.left+r.width/2-w/2,window.innerWidth-w-8));var top=r.top-h-9;if(top<8)top=r.bottom+9;tip.style.left=left+'px';tip.style.top=top+'px';tip.style.opacity='1';}
+  function hide(){tip.style.opacity='0';tip.style.display='none';}
+  function tgt(e){return (e.target&&e.target.closest)?e.target.closest('.def'):null;}
+  document.addEventListener('mouseover',function(e){var t=tgt(e);if(t)show(t);});
+  document.addEventListener('mouseout',function(e){if(tgt(e))hide();});
+  document.addEventListener('click',function(e){var t=tgt(e);if(t){e.preventDefault();show(t);}else hide();});
+  document.addEventListener('scroll',hide,true);
+})();
+</script>
 </body>
 </html>
