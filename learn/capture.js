@@ -22,8 +22,8 @@
   var SKIP = ['index', 'start-here', 'why-the-lens', 'how-we-prove-it', 'corrections', 'newsletters'];
 
   var ACCENT = '#4ade80', DARK = '#0d1f0f', PANEL = '#13261a', BORDER = '#1e3a22', INK = '#dff0df', MUTED = '#9ab8a0';
-  var PROMISE = 'Free. No spam, never sold, one-click unsubscribe. You get each new deep dive the day it ' +
-                'posts, plus the free weekly signal note.';
+  var PROMISE = 'Free. No spam, never sold, one-click unsubscribe. You get the Friday email: the AI build-out ' +
+                'scoreboard, our newest research and any corrections.';
 
   var slug = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '') || 'index';
   if (SKIP.indexOf(slug) !== -1) return;

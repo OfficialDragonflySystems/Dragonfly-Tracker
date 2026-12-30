@@ -18,8 +18,8 @@
     slot.innerHTML =
       '<form style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:520px;margin:18px auto 0">' +
       '<input type="email" required placeholder="you@email.com" autocomplete="email" aria-label="Email address" style="flex:1 1 220px;min-width:0;padding:11px 13px;border:1px solid ' + (dark ? '#2f4a36' : '#c9d3cb') + ';background:' + (dark ? '#0d1f0f' : '#fff') + ';color:' + (dark ? '#fff' : '#111') + ';border-radius:6px;font-size:15px">' +
-      '<button type="submit" style="padding:11px 18px;background:' + (dark ? '#4ade80' : '#2d6a4f') + ';color:' + (dark ? '#0d1f0f' : '#fff') + ';border:0;border-radius:6px;font-weight:700;font-size:15px;cursor:pointer">Get the free research by email</button></form>' +
-      '<div style="font-size:12.5px;color:' + (dark ? '#9ab8a0' : '#6b7280') + ';margin-top:8px;text-align:center">Free. No spam, never sold, one-click unsubscribe. Each new deep dive as it posts.</div>' +
+      '<button type="submit" style="padding:11px 18px;background:' + (dark ? '#4ade80' : '#2d6a4f') + ';color:' + (dark ? '#0d1f0f' : '#fff') + ';border:0;border-radius:6px;font-weight:700;font-size:15px;cursor:pointer">Get the Friday email, free</button></form>' +
+      '<div style="font-size:12.5px;color:' + (dark ? '#9ab8a0' : '#6b7280') + ';margin-top:8px;text-align:center">The Friday email: the scoreboard, our newest research and any corrections. Free, never sold, one-click unsubscribe.</div>' +
       '<div data-msg style="font-size:13px;margin-top:6px;min-height:1em;text-align:center"></div>';
     var f = slot.querySelector('form'), inp = slot.querySelector('input'), btn = slot.querySelector('button'), msg = slot.querySelector('[data-msg]');
     f.addEventListener('submit', function (e) {
