@@ -5,8 +5,15 @@
 <link>https://officialdragonflysystems.com/learn/</link>
 <description>Plain-English, source-led research on the physical AI build-out. Independent; every figure dated and sourced; corrections logged, never deleted.</description>
 <language>en</language>
-<lastBuildDate>Wed, 09 Dec 2026 12:00:00 +0000</lastBuildDate>
+<lastBuildDate>Thu, 31 Dec 2026 12:00:00 +0000</lastBuildDate>
 <atom:link href="https://officialdragonflysystems.com/learn/feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>What Raises Your Pay: What the Evidence Shows</title>
+<link>https://officialdragonflysystems.com/learn/what-raises-your-pay.html</link>
+<guid isPermaLink="true">https://officialdragonflysystems.com/learn/what-raises-your-pay.html</guid>
+<pubDate>Thu, 31 Dec 2026 12:00:00 +0000</pubDate>
+<description>Four moves to raise your pay and savings, what the evidence shows about each, who was studied, the catch, and the Canadian programs that exist now.</description>
+</item>
 <item>
 <title>Rent or Own? 50 Years of Real Numbers</title>
 <link>https://officialdragonflysystems.com/learn/rent-or-own.html</link>
@@ -201,7 +208,7 @@
 <link>https://officialdragonflysystems.com/learn/ai-ipo-s1.html</link>
 <guid isPermaLink="true">https://officialdragonflysystems.com/learn/ai-ipo-s1.html</guid>
 <pubDate>Wed, 01 Jul 2026 12:00:00 +0000</pubDate>
-<description>Anthropic and OpenAI filed to IPO. Before you buy the hype, here's the calm, numbers-first checklist for the public S-1: the real losses, the compute liabilities, gross margin, lock-ups - plus whether you should even buy an IPO at all.</description>
+<description>Anthropic and OpenAI filed to IPO. Before you buy the hype, here's the calm, numbers-first checklist for the public S-1: the real losses, the compute liabilities, gross margin, lock-ups - plus what history does and does not say about buying one.</description>
 </item>
 <item>
 <title>Kurzweil's Compass, Not His Calendar</title>
@@ -279,13 +286,6 @@
 <guid isPermaLink="true">https://officialdragonflysystems.com/learn/dividend-traps.html</guid>
 <pubDate>Fri, 19 Jun 2026 12:00:00 +0000</pubDate>
 <description>A 12% yield looks like free money. It's usually a warning. The highest dividend yields are almost always the market screaming that a cut is coming.</description>
-</item>
-<item>
-<title>The Next Bottleneck Isn't Silicon. It's Light.</title>
-<link>https://officialdragonflysystems.com/learn/light-bottleneck.html</link>
-<guid isPermaLink="true">https://officialdragonflysystems.com/learn/light-bottleneck.html</guid>
-<pubDate>Fri, 19 Jun 2026 12:00:00 +0000</pubDate>
-<description>For 50 years, AI's limit was 'more transistors.' That era is ending. The real wall now is moving data between chips — and the energy it burns. The fix is light.</description>
 </item>
 </channel>
 </rss>
