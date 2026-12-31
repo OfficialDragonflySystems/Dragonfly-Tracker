@@ -65,7 +65,7 @@ div.topic{cursor:default}
  <div class="nl"><button aria-haspopup="true">Research <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4.5l3 3 3-3"/></svg></button>
   <div class="mega">
    <div><h4>AI build-out</h4><span class="c">Who is building it, and who pays</span><a href="/scoreboard.html">The weekly scoreboard</a><a href="/learn/ai-ipo-tracker.html">The AI IPO tracker</a><a href="/learn/spacex-complete-picture.html">SpaceX: the complete picture</a><a href="/learn/optical-bottleneck.html">The optical bottleneck</a></div>
-   <div><h4>Energy and resources</h4><span class="c">Power, water, fuel, materials</span><a href="/learn/topic-power-and-grid.html">Power and the grid</a><a href="/learn/water-compared.html">Data-centre water, compared</a><a href="/learn/nuclear-for-ai.html">Nuclear for AI</a><a href="/learn/world-pays-fuel.html">Who pays for the world's fuel</a></div>
+   <div><h4>Energy and resources</h4><span class="c">Power, water, fuel, materials</span><a href="/learn/topic-power-and-grid.html">Power and the grid</a><a href="/learn/water-compared.html">Data-centre water, compared</a><a href="/learn/nuclear-for-ai.html">Nuclear for AI</a><a href="/learn/power-bottleneck.html">The power bottleneck</a></div>
    <div><h4>Household money</h4><span class="c">Decisions for real families</span><a href="/learn/what-raises-your-pay.html">What raises your pay</a><a href="/learn/rent-or-own.html">Rent or own?</a><a href="/learn/money-you-may-be-owed.html">Money you may be owed</a><a href="#tools">All tools and checklists</a></div>
    <div><h4>Government and debt</h4><span class="c">Where the money goes</span><a href="/learn/pbo-borrowing.html">Canada's budget numbers</a><a href="/learn/foreign-aid-ukraine.html">Canada's aid to Ukraine</a><a href="/learn/debt-machine.html">The debt machine</a><a href="/learn/americas-trade.html">America's trade, explained</a></div>
    <div><h4>Science and the long view</h4><span class="c">Space, robots, the next decades</span><a href="/learn/robot-decades.html">Robots, by the decade</a><a href="/learn/off-earth-economy.html">The off-Earth economy</a></div>
@@ -189,12 +189,13 @@ div.topic{cursor:default}
 
 <section id="ask"><div class="wrap askgrid">
  <div><span class="label">You choose</span><h2 class="serif" style="font-weight:500;font-size:clamp(1.8rem,3vw,2.5rem);letter-spacing:-.02em;line-height:1.1;margin:8px 0 12px">What should we dig into next?</h2>
-  <p style="color:var(--ink2);margin:0 0 18px">Send us a question, or something you think the news is getting wrong. A person reads every one. If primary sources exist to answer it properly, it goes on our list.</p></div>
+  <p style="color:var(--ink2);margin:0 0 18px">Send us a question, or something you think the news is getting wrong. A person reads every one. If primary sources exist to answer it properly, it goes on our list, and subscribers' requests go first.</p></div>
  <form class="askform" id="askform">
   <label>What should we look into?<textarea id="ask-topic" rows="3" required placeholder="e.g. Why are Ontario hydro bills rising, and who actually benefits?"></textarea></label>
   <label>Area<select id="ask-area"><option>Not sure</option><option>AI build-out</option><option>Energy and resources</option><option>Household money</option><option>Government and debt</option><option>Science and the long view</option><option>Health</option><option>Something else</option></select></label>
-  <button class="btn dark" style="justify-content:center">Send suggestion by email</button>
-  <small>This opens your own email app with the suggestion filled in. Nothing is sent until you press send there.</small>
+  <label><div>Email, if you want to hear back <span>(optional)</span></div><input type="email" id="ask-email" placeholder="you@example.com" autocomplete="email"></label>
+  <button class="btn dark" style="justify-content:center">Send suggestion</button>
+  <small id="ask-msg">A person reads every suggestion. Subscribers' requests go to the front of the queue. We never sell or share your email.</small>
  </form>
 </div></section>
 
@@ -221,7 +222,16 @@ div.topic{cursor:default}
     e.preventDefault();
     var t=document.getElementById('ask-topic').value.trim(),a=document.getElementById('ask-area').value;
     if(!t)return;
-    location.href='mailto:officialdragonflysystems@gmail.com?subject='+encodeURIComponent('Topic suggestion: '+a)+'&body='+encodeURIComponent(t);
+    var em=document.getElementById('ask-email').value.trim(),msg=document.getElementById('ask-msg'),btn=this.querySelector('button');
+    if(t.length<5){msg.textContent='Please write a little more so we know what to look into.';return;}
+    btn.disabled=true;msg.textContent='Sending...';
+    fetch('https://tracker.officialdragonflysystems.com/api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({category:'topic',message:t,area:a,email:em,page:location.pathname})})
+      .then(function(r){return r.json()}).then(function(r){
+        if(r&&r.ok){msg.textContent='Thank you. It is in our queue'+(em?', and we will email you if we take it on.':'.');document.getElementById('ask-topic').value='';}
+        else{btn.disabled=false;msg.textContent=(r&&r.error)||'Something went wrong. Please try again.';}
+      },function(){btn.disabled=false;
+        location.href='mailto:officialdragonflysystems@gmail.com?subject='+encodeURIComponent('Topic suggestion: '+a)+'&body='+encodeURIComponent(t);});
   });
 })();
 </script>
