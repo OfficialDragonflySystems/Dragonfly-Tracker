@@ -85,6 +85,14 @@
 
   <h2>The log</h2>
 
+  <div class="entry" id="2026-12-31-nasdaq-call-scoring">
+    <div class="date">2026-12-31 &middot; <span class="tag t-data">Data / method</span></div>
+    <h3>We scored our Nasdaq night-session call a hit on evidence our own rule did not name. We now publish a strict score beside it.</h3>
+    <div class="row"><b>What we said:</b> on 28 December we resolved the call &ldquo;Nasdaq will conduct live production trading in its Night Session beginning Sunday 6 December 2026&rdquo; as a HIT. The rule we froze on 9 November named two kinds of deciding evidence: a Nasdaq Trader notice saying the session operated, or Nasdaq&rsquo;s own trade data for the 7 December trade date. We used a Nasdaq Newsroom article dated 6 December and counted it under the first kind. We said so in the resolution note. Our published score was 0.218 against a simple-rule baseline of 0.330 on four calls, an edge of 0.112.</div>
+    <div class="row"><b>What is true:</b> the session did open; Nasdaq said so itself. But a Newsroom article is not a Nasdaq Trader notice, and we did not get the trade data, so the rule was not met as written. Scored strictly, the call is unresolved and drops out. That leaves three calls, with a score of 0.238 against a baseline of 0.277, an edge of 0.039. That is still better than the baseline, but by about a third as much. With three or four calls, neither number proves anything yet.</div>
+    <div class="row"><b>What we changed:</b> the call keeps the HIT we published and now also carries a strict status of &ldquo;unresolved&rdquo;. Our public call data (<a href="calls.json">calls.json</a>) now shows both scores and names any call left out of the strict one. From now on we resolve a call only on the evidence its rule names. If that evidence never appears, the call stays unresolved even when we are sure of the outcome. An outside AI reviewer (ChatGPT) raised this on 30 December; we checked it against the frozen rule and agree.</div>
+  </div>
+
   <div class="entry" id="2026-12-30-inflation-page">
     <div class="date">2026-12-30 &middot; <span class="tag t-data">Data / method</span></div>
     <h3>Our inflation explainer overstated how official inflation is held down, and treated two private indexes as more reliable than they are.</h3>
