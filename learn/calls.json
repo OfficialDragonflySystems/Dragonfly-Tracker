@@ -3,8 +3,8 @@
   "how_to_cite": "Dragonfly Lens forward call '<id>', published <published>, https://officialdragonflysystems.com/learn/calls.json",
   "human_page": "https://tracker.officialdragonflysystems.com/decision-ledger",
   "summary": {
-    "calls": 7,
-    "open": 3,
+    "calls": 8,
+    "open": 4,
     "hits": 4,
     "misses": 0,
     "void": 0,
@@ -118,6 +118,21 @@
       "baseline_method": "base rate: the IRS figures we could verify for tax years 2019 (almost $1.5bn), 2021 (more than $1bn) and 2022 ($1.2bn) all fall inside the range; Laplace (3+1)/(3+2) -> 0.80",
       "baseline_probability": 0.8,
       "baseline_set_on": "2026-12-08 (at publication, before resolution)"
+    },
+    {
+      "id": "ferc-er27-454-order-by-jan-31",
+      "published": "2026-12-30",
+      "claim": "FERC will issue an order acting on PJM's revised reliability backstop filing in Docket ER27-454-000 (accepting, rejecting, or accepting in part) dated on or before 31 January 2027.",
+      "probability": 0.65,
+      "resolve_on": "2027-02-01",
+      "resolution_source": "FERC eLibrary, Docket ER27-454-000 (elibrary.ferc.gov). Rule: YES if FERC issues an order on the filing (acceptance, rejection, or acceptance in part, including with conditions or a further compliance filing) dated 31 January 2027 or earlier. A deficiency letter, a notice, an errata or a procedural order that does not decide the filing does not count. If the filing takes effect without an order, NO.",
+      "piece_url": "https://officialdragonflysystems.com/learn/calls.html",
+      "status": "open",
+      "resolution_note": "",
+      "resolved_on": null,
+      "baseline_method": "uniform timing: FERC must act before the requested 28 February 2027 effective date or the filing takes effect as filed; with no other information, an order is equally likely on any day from 1 January to 28 February, and 31 of those 59 days fall in January -> 0.53",
+      "baseline_probability": 0.53,
+      "baseline_set_on": "2026-12-30 (at publication, before resolution)"
     }
   ]
 }
