@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Every stock trade members of the US House report under the STOCK Act, read from the official filings, with how many days each took to disclose. Free for everyone, updated daily.">
+<meta property="og:title" content="What Members of Congress Traded - Dragonfly Lens">
+<meta property="og:description" content="House members' reported trades from the official filings, with how late each one was disclosed. Free, updated daily.">
+<meta property="og:image" content="https://officialdragonflysystems.com/learn/og-default.png">
+<meta property="og:url" content="https://officialdragonflysystems.com/learn/congress-trades">
+<meta property="article:published_time" content="2026-12-31">
+<meta name="twitter:card" content="summary_large_image">
+<title>What Members of Congress Traded - Dragonfly Lens</title>
+<meta name="twitter:image" content="https://officialdragonflysystems.com/learn/og-default.png">
+<link rel="alternate" type="application/rss+xml" title="Dragonfly Lens - new research" href="https://officialdragonflysystems.com/learn/feed.xml">
+<script type="application/ld+json" id="seo-jsonld">{"@context": "https://schema.org", "@type": "Article", "headline": "What Members of Congress Traded", "description": "Every stock trade members of the US House report under the STOCK Act, read from the official filings, with how many days each took to disclose. Free for everyone, updated daily.", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://officialdragonflysystems.com/learn/congress-trades.html"}, "author": {"@type": "Organization", "name": "Dragonfly Lens", "url": "https://officialdragonflysystems.com/"}, "publisher": {"@type": "Organization", "name": "Dragonfly Lens", "url": "https://officialdragonflysystems.com/"}, "datePublished": "2026-12-31", "image": "https://officialdragonflysystems.com/learn/og-default.png"}</script>
+<link rel="icon" type="image/png" href="https://officialdragonflysystems.com/learn/favicon.png">
+<link rel="canonical" href="https://officialdragonflysystems.com/learn/congress-trades">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --green:#2d6a4f; --lime:#4ade80; --dark:#0d1f0f; --text:#1a1a1a; --muted:#555; --border:#e8e8e4; --bg:#f9f9f7; --late:#a33; }
+body { font-family: Georgia, 'Times New Roman', serif; color: var(--text); background: #fff; }
+nav { background: var(--dark); padding: 0 32px; display: flex; align-items: center; height: 56px; border-bottom: 1px solid #1a3a1f; }
+.nav-logo { color: var(--lime); font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 15px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }
+.hero { background: var(--dark); padding: 56px 32px 48px; text-align: center; }
+.hero h1 { font-size: clamp(26px, 5vw, 40px); font-weight: normal; color: #fff; line-height: 1.2; margin-bottom: 14px; }
+.hero p { font-size: 16px; color: #9ca; line-height: 1.7; max-width: 660px; margin: 0 auto; font-family: 'Helvetica Neue', Arial, sans-serif; }
+main { max-width: 1040px; margin: 0 auto; padding: 40px 32px 56px; }
+.prose { max-width: 720px; }
+.prose p, .prose li { font-size: 17px; line-height: 1.75; margin-bottom: 14px; }
+.prose ul { padding-left: 22px; margin-bottom: 14px; }
+h2 { font-size: 24px; font-weight: normal; margin: 34px 0 12px; }
+.box { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 15px; color: #333; line-height: 1.7; background: var(--bg); border: 1px solid var(--border); border-left: 3px solid var(--green); border-radius: 0 6px 6px 0; padding: 14px 18px; margin: 0 0 22px; max-width: 720px; }
+.box b { color: var(--text); }
+.summary { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 15px; line-height: 1.7; margin: 8px 0 16px; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 14px; margin-bottom: 12px; }
+.controls input[type=search], .controls select { padding: 8px 10px; border: 1px solid #cfd6cf; border-radius: 6px; font-size: 14px; }
+.controls input[type=search] { flex: 1 1 220px; min-width: 0; }
+.tw { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; }
+th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: var(--bg); position: sticky; top: 0; }
+td.n { text-align: right; white-space: nowrap; }
+td.d { white-space: nowrap; }
+td .desc { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; }
+.late { color: var(--late); font-weight: 700; }
+.small { font-size: 12px; color: var(--muted); }
+.panels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 0 0 18px; }
+.panel { border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; }
+.panel h3 { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-bottom: 8px; }
+.panel ol { padding-left: 18px; line-height: 1.75; }
+.panel button { background: none; border: 0; padding: 0; color: var(--green); cursor: pointer; font: inherit; text-align: left; text-decoration: underline dotted; }
+.panel .small { display: block; margin-top: 6px; }
+@media (max-width: 860px) { .panels { grid-template-columns: 1fr; } }
+.more { margin: 12px 0; padding: 8px 16px; border: 1px solid var(--green); background: #fff; color: var(--green); border-radius: 6px; cursor: pointer; font-family: 'Helvetica Neue', Arial, sans-serif; }
+a { color: var(--green); }
+.def { border-bottom: 1px dashed var(--green); cursor: help; }
+#dtip { position: fixed; display: none; opacity: 0; max-width: 300px; background: #0d1f0f; color: #e8f5e9; font: 13px/1.5 'Helvetica Neue', Arial, sans-serif; padding: 8px 11px; border-radius: 6px; z-index: 50; pointer-events: none; transition: opacity .12s; }
+.sources { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; line-height: 1.8; color: var(--muted); max-width: 760px; overflow-wrap: anywhere; }
+footer { background: var(--dark); padding: 32px; text-align: center; font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 12px; color: #6a8a70; line-height: 1.8; }
+footer a { color: #6a9a70; text-decoration: none; }
+@media (prefers-color-scheme: dark) {
+  body { background: #0a0f0b; color: #c9d1d9; }
+  .box { background: #111d12; border-color: #1e3a24; border-left-color: #4ade80; color: #b8c0c8; }
+  .box b { color: #e6edf3; }
+  th { background: #111d12; color: #9ba3af; }
+  th, td, .tw { border-color: #1a3a1f; }
+  .more { background: #0a0f0b; }
+  a { color: #4ade80; }
+  .late { color: #f87171; }
+  .small, .sources { color: #9ba3af; }
+}
+@media (max-width: 768px) { nav { padding: 0 16px; } .hero { padding: 40px 16px 32px; } main { padding: 28px 16px 40px; } }
+</style>
+</head>
+<body>
+<nav><a href="../index.html" class="nav-logo">Dragonfly Lens</a></nav>
+<div class="hero">
+  <h1>What Members of Congress Traded</h1>
+  <p>Every stock trade members of the US House report under the STOCK Act, read straight from the official filings, with how many days each one took to disclose. Free for everyone, updated daily.</p>
+</div>
+<main>
+  <div class="box"><b>In one minute.</b> Since 2012, the <span class="def" data-d="The Stop Trading on Congressional Knowledge Act of 2012. It requires members of Congress and senior staff to report most stock, bond and option trades over $1,000.">STOCK Act</span> has required members of Congress to report their trades, and their spouse&rsquo;s and dependent children&rsquo;s, within 30 days of learning about them and never more than 45 days after the trade. The House publishes each report as a PDF. Each day we read every new electronic report, put the trades in one table you can search, and show how long each took to disclose. Amounts are only reported as ranges, so nobody outside knows the exact figure.</div>
+
+  <h2>The trades</h2>
+  <div class="summary" id="summary">Loading the latest filings...</div>
+  <div class="panels" id="panels"></div>
+  <div class="controls">
+    <select id="sort" aria-label="Sort"><option value="filed">Newest reports first</option><option value="traded">Newest trades first</option><option value="amount">Largest amounts first</option><option value="days">Slowest to disclose first</option></select>
+    <input type="search" id="q" placeholder="Search a member, company or ticker, e.g. NVDA" aria-label="Search trades">
+    <select id="type" aria-label="Trade type"><option value="">All trade types</option><option>Purchase</option><option>Sale</option><option>Partial sale</option><option>Exchange</option></select>
+    <label><input type="checkbox" id="late"> Only disclosed late (over 45 days)</label>
+    <label><input type="checkbox" id="stocks"> Only listed stocks</label>
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th>Filed</th><th>Member</th><th>Whose</th><th>Asset</th><th>Trade</th><th>Traded</th><th>Amount</th><th><span class="def" data-d="Days from the trade to the day the report was filed. The law allows 45 at most.">Days to disclose</span></th><th>Report</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+  <button class="more" id="more" hidden>Show more</button>
+  <p class="small" id="paper"></p>
+
+  <div class="prose">
+  <h2>Why this matters, and what it does not tell you</h2>
+  <p>Members of Congress write the rules for the industries they own shares in, and some sit on committees that see contracts, subsidies and regulations before the public does. Disclosure lets voters and reporters check whether a member&rsquo;s trades line up with what they knew. That is the reason to read this table: accountability, not stock tips.</p>
+  <p>Whether following their trades makes money is disputed. A 2004 study of senators&rsquo; trades from 1993 to 1998 found their purchases beat the market by about 0.85 percentage points a month. A 2013 study that re-examined that period and added 2004 to 2008 found no sign of an information advantage, and found that the average member would have done better in an index fund. Copying trades you learn about up to 45 days late is a different thing again. We do not suggest it.</p>
+  <p><b>Who gains from this table:</b> voters, reporters and anyone checking a member&rsquo;s record. <b>Who bears the cost:</b> members whose trades are disclosed late or look badly timed, and the House offices that publish the reports.</p>
+
+  <h2>What this leaves out</h2>
+  <ul>
+    <li><b>The Senate.</b> The Senate&rsquo;s disclosure site refuses automated reading, so senators are not here yet. We will add them only by a route the Senate allows.</li>
+    <li><b>Paper filings.</b> Some members file on paper. Those reports are scanned images with no text, so we list them with a link to the original instead of guessing at their contents.</li>
+    <li><b>Exact amounts.</b> The law asks only for ranges, such as $1,001 to $15,000.</li>
+    <li><b>Late reports we have not seen yet.</b> A trade made today may not appear for up to 45 days, longer if the member files late.</li>
+    <li><b>Our reading errors.</b> We read the text of each PDF with software and check the totals against each report, but the PDF linked on each row is the official record. If a row looks wrong, tell us and we will fix it in our <a href="corrections.html">corrections log</a>.</li>
+  </ul>
+
+  <h2>Explain it to a friend</h2>
+  <p>&ldquo;Congress has to tell the public about the stocks they buy and sell, within 45 days. The reports are scattered PDFs. This page puts them in one place, free, and flags the ones that came in late. It tells you what they traded, not what you should.&rdquo;</p>
+
+  <h2>Sources</h2>
+  <div class="sources">
+    <p>Trades: Clerk of the U.S. House of Representatives, Financial Disclosure Reports, periodic transaction reports, read daily from the yearly index and each filing PDF. <a href="https://disclosures-clerk.house.gov/FinancialDisclosure">disclosures-clerk.house.gov/FinancialDisclosure</a>. Update time shown above the table.</p>
+    <p>The 30-day and 45-day rule: STOCK Act, Public Law 112-105 (2012), section 6. <a href="https://www.congress.gov/bill/112th-congress/senate-bill/2038">congress.gov/bill/112th-congress/senate-bill/2038</a>.</p>
+    <p>Why this page is free: 5 U.S.C. 13107(c) makes it unlawful to use these reports for any commercial purpose other than by news and communications media for dissemination to the general public. <a href="https://uscode.house.gov/us/usc/t5/s13107/">uscode.house.gov/us/usc/t5/s13107</a>. We publish this data free, to everyone.</p>
+    <p>Ziobrowski, Cheng, Boyd and Ziobrowski (2004), &ldquo;Abnormal Returns from the Common Stock Investments of the U.S. Senate,&rdquo; Journal of Financial and Quantitative Analysis 39(4), 661-676. <a href="https://www.cambridge.org/core/journals/journal-of-financial-and-quantitative-analysis/article/abs/abnormal-returns-from-the-common-stock-investments-of-the-us-senate/A39406479940758D59E09FDCB8EE9BEC">cambridge.org</a>.</p>
+    <p>Eggers and Hainmueller (2013), &ldquo;Capitol Losses: The Mediocre Performance of Congressional Stock Portfolios,&rdquo; Journal of Politics 75(2), 535-551. <a href="https://doi.org/10.1017/S0022381613000194">doi.org/10.1017/S0022381613000194</a>.</p>
+    <p>The same data as JSON for agents and spreadsheets: <a href="https://tracker.officialdragonflysystems.com/api/congress-trades">tracker.officialdragonflysystems.com/api/congress-trades</a>. Research, not trade tips or personal financial advice.</p>
+  </div>
+  </div>
+</main>
+<footer>&#9671; Dragonfly Lens &middot; <a href="/learn/">all explainers</a></footer>
+<script>
+(function () {
+  var API = 'https://tracker.officialdragonflysystems.com/api/congress-trades?days=120';
+  var all = [], shown = 0, PAGE = 200, filtered = [];
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined && text !== null) e.textContent = text; return e; }
+  // Reported amounts are ranges. For ranking only, use the middle of the range; "Over $X" counts as X.
+  function mid(a) {
+    var n = (a || '').replace(/,/g, '').match(/\d+/g) || [];
+    if (n.length >= 2) return (Number(n[0]) + Number(n[1])) / 2;
+    return n.length ? Number(n[0]) : 0;
+  }
+  function money(v) { return v >= 1e6 ? '$' + (v / 1e6).toFixed(1) + 'M' : '$' + Math.round(v / 1000) + 'K'; }
+  function setQ(v) { document.getElementById('q').value = v; render(true); document.getElementById('q').scrollIntoView({ block: 'center' }); }
+  function panels() {
+    var byM = {}, byT = {}, names = {};
+    all.forEach(function (r) {
+      var m = r.f.member + ' (' + r.f.state_dst + ')';
+      byM[m] = byM[m] || { n: 0, v: 0, key: r.f.member }; byM[m].n++; byM[m].v += mid(r.t.amount);
+      if (r.t.ticker && r.t.asset_type === 'ST') {
+        var t = byT[r.t.ticker] = byT[r.t.ticker] || { n: 0, m: {}, v: 0 };
+        t.n++; t.m[r.f.member] = 1; t.v += mid(r.t.amount); names[r.t.ticker] = r.t.asset;
+      }
+    });
+    function list(title, items, label, note) {
+      var p = el('div', 'panel'); p.appendChild(el('h3', '', title)); var ol = el('ol');
+      items.forEach(function (it) { var li = el('li'); var b = el('button', '', it[0]); b.type = 'button'; b.addEventListener('click', function () { setQ(it[2]); }); li.appendChild(b); li.appendChild(document.createTextNode(' ' + label(it[1]))); ol.appendChild(li); });
+      p.appendChild(ol); if (note) p.appendChild(el('span', 'small', note)); return p;
+    }
+    var box = document.getElementById('panels'); box.textContent = '';
+    var mm = Object.keys(byM).map(function (k) { return [k, byM[k], byM[k].key]; }).sort(function (a, b) { return b[1].n - a[1].n; }).slice(0, 8);
+    box.appendChild(list('Most active members', mm, function (x) { return '- ' + x.n + ' trade' + (x.n === 1 ? '' : 's'); }, 'Count of reported trades. Click a name to see their trades.'));
+    var tt = Object.keys(byT).map(function (k) { return [k, byT[k], k]; }).sort(function (a, b) { return Object.keys(b[1].m).length - Object.keys(a[1].m).length || b[1].n - a[1].n; }).slice(0, 8);
+    box.appendChild(list('Most traded companies', tt, function (x) { var k = Object.keys(x.m).length; return '- ' + k + ' member' + (k === 1 ? '' : 's') + ', ' + x.n + ' trade' + (x.n === 1 ? '' : 's'); }, 'Listed stocks, ranked by how many members traded them.'));
+    var mv = Object.keys(byM).map(function (k) { return [k, byM[k], byM[k].key]; }).sort(function (a, b) { return b[1].v - a[1].v; }).slice(0, 8);
+    box.appendChild(list('Largest reported amounts', mv, function (x) { return '- about ' + money(x.v); }, 'Estimated from the middle of each reported range; the true figures are not disclosed.'));
+  }
+  function render(reset) {
+    var q = document.getElementById('q').value.trim().toLowerCase();
+    var ty = document.getElementById('type').value;
+    var late = document.getElementById('late').checked, st = document.getElementById('stocks').checked;
+    if (reset) {
+      filtered = all.filter(function (r) {
+        if (ty && r.t.type !== ty) return false;
+        if (late && !(r.t.days_to_file > 45)) return false;
+        if (st && r.t.asset_type !== 'ST') return false;
+        if (q && (r.f.member + ' ' + r.t.asset + ' ' + r.t.ticker + ' ' + r.f.state_dst).toLowerCase().indexOf(q) < 0) return false;
+        return true;
+      });
+      var s = document.getElementById('sort').value;
+      filtered.sort(function (x, y) {
+        if (s === 'amount') return mid(y.t.amount) - mid(x.t.amount);
+        if (s === 'days') return y.t.days_to_file - x.t.days_to_file;
+        if (s === 'traded') return x.t.traded < y.t.traded ? 1 : x.t.traded > y.t.traded ? -1 : 0;
+        return x.f.filed < y.f.filed ? 1 : x.f.filed > y.f.filed ? -1 : (x.t.traded < y.t.traded ? 1 : -1);
+      });
+      shown = 0; document.getElementById('rows').textContent = '';
+    }
+    var body = document.getElementById('rows');
+    filtered.slice(shown, shown + PAGE).forEach(function (r) {
+      var tr = el('tr');
+      tr.appendChild(el('td', 'd', r.f.filed));
+      tr.appendChild(el('td', '', r.f.member + ' (' + r.f.state_dst + ')'));
+      tr.appendChild(el('td', '', r.t.owner));
+      var a = el('td', '', r.t.asset);
+      if (r.t.description) a.appendChild(el('span', 'desc', r.t.description));
+      tr.appendChild(a);
+      tr.appendChild(el('td', '', r.t.type));
+      tr.appendChild(el('td', 'd', r.t.traded));
+      tr.appendChild(el('td', '', r.t.amount));
+      var d = el('td', 'n' + (r.t.days_to_file > 45 ? ' late' : ''), String(r.t.days_to_file) + (r.t.days_to_file > 45 ? ' (late)' : ''));
+      tr.appendChild(d);
+      var lk = el('td'); var link = el('a', '', 'PDF'); link.href = r.f.pdf; link.rel = 'noopener'; link.target = '_blank'; lk.appendChild(link); tr.appendChild(lk);
+      body.appendChild(tr);
+    });
+    shown = Math.min(shown + PAGE, filtered.length);
+    var more = document.getElementById('more');
+    more.hidden = shown >= filtered.length;
+    more.textContent = 'Show more (' + (filtered.length - shown) + ' left)';
+    if (!filtered.length) { var tr = el('tr'); var td = el('td', 'small', 'No trades match these filters.'); td.colSpan = 9; tr.appendChild(td); body.appendChild(tr); }
+  }
+  fetch(API).then(function (r) { return r.json(); }).then(function (d) {
+    var fs = d.filings || [], members = {}, paper = [], lateN = 0, unread = [], lateM = {}, lateR = {};
+    fs.forEach(function (f) {
+      if (!f.electronic) { paper.push(f); return; }
+      if (f.check && !f.check.ok) unread.push(f);
+      (f.transactions || []).forEach(function (t) { all.push({ f: f, t: t }); members[f.member] = 1; if (t.days_to_file > 45) { lateN++; lateM[f.member] = 1; lateR[f.doc_id] = 1; } });
+    });
+    all.sort(function (x, y) { return x.f.filed < y.f.filed ? 1 : x.f.filed > y.f.filed ? -1 : (x.t.traded < y.t.traded ? 1 : -1); });
+    var upd = (d.updated || '').replace('T', ' ').replace('Z', ' UTC');
+    document.getElementById('summary').textContent = all.length + ' trades by ' + Object.keys(members).length +
+      ' House members in reports filed in the last ' + (d.days || 120) + ' days. ' + lateN +
+      ' were disclosed more than 45 days after the trade, in ' + Object.keys(lateR).length + ' report' + (Object.keys(lateR).length === 1 ? '' : 's') +
+      ' by ' + Object.keys(lateM).length + ' member' + (Object.keys(lateM).length === 1 ? '' : 's') +
+      ' (one late report can hold hundreds of trades). Read from the House Clerk\u2019s filings, last updated ' + upd + '.';
+    var p = document.getElementById('paper');
+    if (unread.length) {
+      p.appendChild(document.createTextNode('Our software read a different number of trades than these reports list, so check the originals: '));
+      unread.forEach(function (f, i) { var a = el('a', '', f.member + ', ' + f.filed + ' (' + f.check.parsed + ' of ' + f.check.raw_lines + ')'); a.href = f.pdf; a.rel = 'noopener'; a.target = '_blank'; p.appendChild(a); if (i < unread.length - 1) p.appendChild(document.createTextNode('; ')); });
+      p.appendChild(document.createTextNode('. '));
+    }
+    if (paper.length) {
+      p.appendChild(document.createTextNode(paper.length + ' reports in this period were filed on paper (scanned, no text), so their trades are not in the table: '));
+      paper.forEach(function (f, i) { var a = el('a', '', f.member + ', ' + f.filed); a.href = f.pdf; a.rel = 'noopener'; a.target = '_blank'; p.appendChild(a); if (i < paper.length - 1) p.appendChild(document.createTextNode('; ')); });
+      p.appendChild(document.createTextNode('.'));
+    }
+    panels();
+    render(true);
+  }).catch(function () {
+    document.getElementById('summary').textContent = 'The trades could not be loaded just now. The official reports are at disclosures-clerk.house.gov.';
+  });
+  ['q', 'type', 'late', 'stocks', 'sort'].forEach(function (id) { document.getElementById(id).addEventListener(id === 'q' ? 'input' : 'change', function () { render(true); }); });
+  document.getElementById('more').addEventListener('click', function () { render(false); });
+})();
+</script>
+<script src="capture.js"></script>
+<script src="/learn/share-box.js" defer></script>
+<!-- hover/tap-to-define -->
+<script>
+(function(){
+  var tip=document.getElementById('dtip')||(function(){var d=document.createElement('div');d.id='dtip';document.body.appendChild(d);return d;})();
+  function show(el){var t=el.getAttribute('data-d');if(!t)return;tip.textContent=t;tip.style.display='block';var r=el.getBoundingClientRect();var w=tip.offsetWidth,h=tip.offsetHeight;var left=Math.max(8,Math.min(r.left+r.width/2-w/2,window.innerWidth-w-8));var top=r.top-h-9;if(top<8)top=r.bottom+9;tip.style.left=left+'px';tip.style.top=top+'px';tip.style.opacity='1';}
+  function hide(){tip.style.opacity='0';tip.style.display='none';}
+  function tgt(e){return (e.target&&e.target.closest)?e.target.closest('.def'):null;}
+  document.addEventListener('mouseover',function(e){var t=tgt(e);if(t)show(t);});
+  document.addEventListener('mouseout',function(e){if(tgt(e))hide();});
+  document.addEventListener('click',function(e){var t=tgt(e);if(t){e.preventDefault();show(t);}else hide();});
+  document.addEventListener('scroll',hide,true);
+})();
+</script>
+</body>
+</html>

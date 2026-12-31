@@ -1,4 +1,4 @@
-# generated 2026-12-30 from learn_manifest.json (69 articles)
+# generated 2026-12-31 from learn_manifest.json (70 articles)
 # Dragonfly Lens
 
 > Plain-English, source-led research on the AI build-out: the physical chain from raw
@@ -56,6 +56,7 @@ take from licensed aggregators are cited, never redistributed.
 
 ## Articles
 
+- [What Members of Congress Traded - Dragonfly Lens](https://officialdragonflysystems.com/learn/congress-trades.html) - 2026-12-31
 - [What Raises Your Pay: What the Evidence Shows](https://officialdragonflysystems.com/learn/what-raises-your-pay.html) - 2026-12-30
 - [Rent or Own? 50 Years of Real Numbers](https://officialdragonflysystems.com/learn/rent-or-own.html) - 2026-12-09
 - [Money You May Be Owed: A Checklist for Canada and the US](https://officialdragonflysystems.com/learn/money-you-may-be-owed.html) - 2026-12-08
